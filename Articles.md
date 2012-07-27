@@ -1,5 +1,7 @@
 Notes on what constitutes an article, with lots of examples.
 
+This page is also available at http://bit.ly/guhtml5g
+
 # Related / Story packages
 
 More on
