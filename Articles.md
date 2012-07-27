@@ -46,9 +46,8 @@ Many inline images
 Block quote
 -----------
 
-- http://beta.gucode.co.uk/news/datablog/2010/apr/30/credit-ratings-country-fitch-moodys-standard
-- http://beta.gucode.co.uk/stage/theatreblog/2012/jul/20/stage-reader-reviews-timon-of-athens
-- lots of quotes
+- http://beta.gucode.co.uk/news/datablog/2010/apr/30/credit-ratings-country-fitch-moodys-standard - quotes, bullets in standfirst
+- http://beta.gucode.co.uk/stage/theatreblog/2012/jul/20/stage-reader-reviews-timon-of-athens - lots of quotes
 
 Review stars
 ------------
@@ -58,26 +57,22 @@ Review stars
 Bullet list
 -----------
 
-- http://beta.gucode.co.uk/sport/london-2012-olympics-blog/2012/jul/25/guardian-olympics-how-to-get-involved
-- http://beta.gucode.co.uk/artanddesign/2012/jul/25/share-your-art-sport
+- http://beta.gucode.co.uk/artanddesign/2012/jul/25/share-your-art-sport - plain bullet list
 
 Mailto
 ------
 
 - http://beta.gucode.co.uk/artanddesign/2012/jul/25/share-your-art-sport
 
-Footnotes with internal anchors
-(at bottom)
+Footnotes with internal anchors (at bottom)
 ---------
 
-- http://beta.gucode.co.uk/music/2012/jul/26/wallace-gromit-composer-concerto-proms
+- http://beta.gucode.co.uk/music/2012/jul/26/wallace-gromit-composer-concerto-proms - the 'Back to article' links
 
 Page furniture
 --------------
 
-Include branding (Eg, 'football
-blog') and crumb trail (Sport ->
-Football -> Man Utd)
+Include branding (Eg, 'football blog') and crumb trail (Sport -> Football -> Man Utd)
 
 - http://beta.gucode.co.uk/football/blog/2012/jul/26/manchester-united-glazers-new-york
 
@@ -88,8 +83,7 @@ Standalone pages
 
 # Not in API
 
-I.e. We need to explicitly check whether these things are excluded and
-make sense.
+I.e. We need to explicitly check whether these things are excluded and make sense.
 
 Table
 -----
