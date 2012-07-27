@@ -28,25 +28,15 @@ contributor/byline + image
 Odd body formatting examples
 ----------------------------
 
-- http://beta.gucode.co.uk/uk/2012/jul/26/ira-northern-ireland-dissident-republican-groups
-- http://beta.gucode.co.uk/sport/2012/jul/20/cricket
-- http://beta.gucode.co.uk/football/blog/2012/may/10/signing-of-season-premier-league
+- http://beta.gucode.co.uk/uk/2012/jul/26/ira-northern-ireland-dissident-republican-groups - bold, headings
+- http://beta.gucode.co.uk/sport/2012/jul/20/cricket - unreadable image
 - http://beta.gucode.co.uk/football/2012/may/04/squad-sheets-wolverhampton-wanderers-everton
-- http://beta.gucode.co.uk/crosswords/crossword-blog/2012/jul/26/top-10-crosswords-fiction-olivers-travels
-- http://beta.gucode.co.uk/sport/london-2012-olympics-blog/2012/jul/19/london-olympics-helpline-ask-questions
-- Q&A
-- http://beta.gucode.co.uk/media/greenslade/2012/jul/25/rupert-murdoch-national-newspapers
-- odd shape images
-- http://beta.gucode.co.uk/football/2012/jul/26/the-fiver-team-gb-olympics
-- sign ups, betfair advert etc.
-- http://beta.gucode.co.uk/lifeandstyle/2012/jul/27/arab-women-sport-no-more-barriers
-- links inside the standfirst
-- http://beta.gucode.co.uk/travel/2012/jul/23/50-free-things-to-do-london
-- long lists of things
-- http://beta.gucode.co.uk/lifeandstyle/2012/jul/27/arab-women-sport-no-more-barriers
-- italics
-- http://beta.gucode.co.uk/music/musicblog/2012/jul/25/101-strangest-records-spotify-rita-moss
-- spotify
+- http://beta.gucode.co.uk/crosswords/crossword-blog/2012/jul/26/top-10-crosswords-fiction-olivers-travels - embedded images, heading, quote
+- http://beta.gucode.co.uk/sport/london-2012-olympics-blog/2012/jul/19/london-olympics-helpline-ask-questions - small inline images
+- http://beta.gucode.co.uk/media/greenslade/2012/jul/25/rupert-murdoch-national-newspapers - odd shape images
+- http://beta.gucode.co.uk/football/2012/jul/26/the-fiver-team-gb-olympics -  sign ups, betfair advert, link in standfirst etc.
+- http://beta.gucode.co.uk/lifeandstyle/2012/jul/27/arab-women-sport-no-more-barriers - italics at bottom
+- http://beta.gucode.co.uk/travel/2012/jul/23/50-free-things-to-do-london - long lists of things, lots of images, captions/bullet lists spacing.
 
 Many inline images
 ------------------
