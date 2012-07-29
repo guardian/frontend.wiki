@@ -1,6 +1,6 @@
-Notes on what constitutes an article, with lots of examples.
+Notes on what constitutes an article, with lots of examples. Basically test cases for the project.
 
-This page is also available at http://bit.ly/guhtml5g
+This page is also available at http://bit.ly/guhtml5g (for easy access on phones)
 
 # Related / Story packages
 
