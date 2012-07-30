@@ -17,7 +17,7 @@ This page is also available at http://bit.ly/guhtml5g (for easy access on phones
 - Windows 9.x struggles to render articles - conditional comments, paragraphs screwed, ajax not working, heading typeface support etc.
 - Debate :- inline images need top float under a certain width, stretch over a certain width.
 - Typography needs agreeing up to extended resolution
-- Egypt :- need to chat with Andy
+- Egyptian & Guardian Title font - what do we want?
 - Debate :- Series and Blogs internal navigation - do we need it?
 
 # Related / Story packages
