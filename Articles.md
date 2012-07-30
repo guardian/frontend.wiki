@@ -2,6 +2,24 @@ Notes on what constitutes an article, with lots of examples. Basically test case
 
 This page is also available at http://bit.ly/guhtml5g (for easy access on phones)
 
+# To Do
+
+- Need to agree the grid up to desktop.
+- Debate - related along the side Vs. at the foot of the article
+- <title> element needs to contain guardian.co.uk (?)
+- Hi-res version of logo
+- HTML & icons for home screens
+- Agree measure (line-height, length etc.) for landscape modes
+- Integrate section colours
+- Missing crumbtrail (Eg, Sport -> Football -> Man Utd)
+- Dates on related links ?
+- Story packages as a grid on landscape.
+- Windows 9.x struggles to render articles - conditional comments, paragraphs screwed, ajax not working, heading typeface support etc.
+- Debate :- inline images need top float under a certain width, stretch over a certain width.
+- Typography needs agreeing up to extended resolution
+- Egypt :- need to chat with Andy
+- Debate :- Series and Blogs internal navigation - do we need it?
+
 # Related / Story packages
 
 More on
