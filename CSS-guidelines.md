@@ -1,0 +1,30 @@
+We have a mixture of CSS rules covering project-specific, department-specific and framework-specific. They work as follows:
+
+## General CSS style guidelines 
+**(To be used across all Guardian products in general)**
+
+These can be found [as part of Pasteup's CSS guidelines](https://github.com/guardian/pasteup/blob/master/less/README.md)
+
+## Framework specific CSS guidelines 
+**(Used where applicable)**
+
+If working on anything non-trivial (eg. hundreds of lines or more of CSS and/or multiple CSS files), we encourage the use of @snookca's [SMACSS framework](http://smacss.com/). This is well-documented on the official site, but we also offer [a brief internal version](https://github.com/guardian/frontend/wiki/SMACSS:-architecture-principles-for-CSS), too.
+
+## Project specific CSS guidelines
+**(Should be used only when appropriate, alongside the rules above.)**
+
+* Module naming must be consistent, and aligned with the name of the HTML fragment (where used). For example, an HTML fragment called `sport-trailblock.scala.html` would use CSS module classnames like `.sport-trailblock-table` or `.sport-trailblock-header` etc.
+
+* We use a class of `.from-content-api` as a wrapper around any HTML that is outside our direct control -- eg, code input by editors into the article body. This means that we write element selectors prefixed with this wrapper, eg: `.from-content-api blockquote`, as we have no other way of targeting these elements besides pre-processing the HTML from the API. This breaks SMACSS guidelines but we feel is an acceptable breach of the rules.
+
+* We use single element selectors sparingly, if at all. Save these for reset/normalise stylesheets. This is standard SMACSS philosophy.
+
+* We have a single `vars.less` file which contains any CSS variables we'd like to declare. Add yours there. These are currently grouped into themes (eg. colours, zones, box model values etc) and we try to order them alphabetically within these groups for ease of reference. Don't declare variables in individual LESS files; this just makes them harder to maintain and track down, and can introduce problems with how Play framework parses and concatenates LESS files.
+
+* We only use `@import` statements in our single `main.less` file, not in individual files. Since these files are all concatenated together anyway there's no benefit to doing this in `@import`ed files, and this approach makes debugging more difficult as you follow chains of `@import`s for the rest of your life.
+
+* We document any classes defined in `helpers.less` in our style guide to indicate what they do, and as a kind of vocabulary for new developers to learn how to solve common tasks (clearfix, JS-only content, etc).
+
+* As SMACSS suggests, if you find yourself using parent selectors to change something (eg `.module-foo .module-bar-heading`, you're doing it wrong -- subclass it! Add a class of `.module-foo-heading` (or whatever) to the thing you're targeting rather than creating future headaches by writing unpredictable selectors with high specificity. This may feel "wrong" at first but gradually becomes second nature and allows much more confident use of CSS.
+
+* We declare any mixins at the top of the CSS declaration block -- this means that if we want to override any of the properties of the mixed-in class, we can do so below.
