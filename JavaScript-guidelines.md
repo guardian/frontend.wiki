@@ -12,7 +12,9 @@ Below are some *minor* observations gathered during refactoring of our JS bootst
 
 Discussion on these conventions is encouraged ;)  and please feel free to add more to the list!
 
-#### Module initialising:
+***
+
+#### Module initialising
 * If module requires multiple parameter/arguments to initialise, a single object with named keys is prefered i.e: 
 
 ```javascript
@@ -30,7 +32,9 @@ new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], s
 * All methods of a modules should be private unless methods that are required externally such as init().
 *Some of are modules return classes some of them don't. A modules should only be called using the 'new' constructor if there needs to be multiple instances on the page such tabs.
 
-#### Naming conventions:
+***
+
+#### Naming conventions
 * All file and method names should be camelCased with no hyphens or underscores.
 * Shorter abbreviated names are prefered for common actions, such as:
    *init* over *initialise*
@@ -38,19 +42,25 @@ new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], s
    showFrontFixtures();
 * *Load* is preferred over *transclude* if module is handling ajax requests.
 
-#### Events:
+***
+
+#### Events
 This is a controversial one:
 * EventEmitter pub/sub is expensive, and makes modules harder to read. Therefore, a module should only emit and event if it is required for cross app/module communication or testing, and not for internal communication.
 * EventEmitter itself even warns if we go over a certain amount of events globally.
 
-#### Logging:
+***
+
+#### Logging
 * All defensive error situation should be logged using the error module:
 
 ```javascript
 common.mediator('module:error', 'Failed to load more matches', 'more-matches.js');
 ```
 
-#### Defining requirements:
+***
+
+#### Defining requirements
 
 Multi-line your define statement as it's easier to diff. Lowercase all modules dependencies (even vendor ones) and name them after the module, camel-cased if necessary, 
 
@@ -68,7 +78,9 @@ define([
 
 DH - Feels odd saying `new audienceScience()`. I think it's useful to differentiate between objects and classes, e.g. camelCase for `qwery`, CamelCase for `AudienceScience`
 
-#### Module patterns:
+***
+
+#### Module patterns
 
 > A modules should only be called using the 'new' constructor if there needs
 > to be multiple instances on the page such tabs.
@@ -103,7 +115,9 @@ function Foo(opts) {  // --- pass options in to constructor, not init()
 }
 ```
 
-#### Iteration:
+***
+
+#### Iteration
 
 [Iterators](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Array/prototype#Methods) are easier to read than for loops, 
 
@@ -140,7 +154,9 @@ var query = [1,2,3].map(function(i){
 }).join('&')
 ```
 
-#### Documentation:
+***
+
+#### Documentation
 
 Using a docblock will get you shot, apparently.
 
@@ -156,19 +172,25 @@ Though it's quite useful when it comes to _opts_ style arguments,
    numVisible  : {Number}  Number of items to show when contracted
  */
 
-#### Event emitting:
+***
+
+#### Event emitting
 
 ```
 emit("modules:name:event", [param1, param_2])  // Nb. use an array for any parameters
 ```
 
-#### Logging errors:
+***
+
+#### Logging errors
 
 ```
 emit('module:error', 'message', 'file.js');
 ```
 
-#### Misc:
+***
+
+#### Misc
 
 Don't use underscores to denote variable/method privacy.
 
@@ -214,8 +236,9 @@ var foo = 1
   , bar = 2;
 ```
 
+***
 
-#### Jasmine specs:
+#### Jasmine specs
 
 Must have a corresponding test named after the module.
 
