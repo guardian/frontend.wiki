@@ -170,7 +170,8 @@ Though it's quite useful when it comes to _opts_ style arguments,
    path        : {String}      Used to overide endpoint path
    contextual  : {Boolean}     Whether or not component links should be contextual
    numVisible  : {Number}  Number of items to show when contracted
- */
+*/
+```
 
 ***
 
