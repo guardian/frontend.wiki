@@ -41,6 +41,7 @@ new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], s
 * Show and Hide action names are preferred if manipulating the DOM such as:
    showFrontFixtures();
 * *Load* is preferred over *transclude* if module is handling ajax requests.
+* Don't use underscores to denote variable/method privacy.
 
 ***
 
@@ -48,6 +49,18 @@ new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], s
 This is a controversial one:
 * EventEmitter pub/sub is expensive, and makes modules harder to read. Therefore, a module should only emit and event if it is required for cross app/module communication or testing, and not for internal communication.
 * EventEmitter itself even warns if we go over a certain amount of events globally.
+
+**Use an array for any parameters:**
+
+```javascript
+emit("modules:name:event", [param1, param_2]);
+```
+
+**Logging errors:**
+
+```javascript
+emit('module:error', 'message', 'file.js');
+```
 
 ***
 
@@ -175,27 +188,7 @@ Though it's quite useful when it comes to _opts_ style arguments,
 
 ***
 
-#### Event emitting
-
-```javascript
-emit("modules:name:event", [param1, param_2])  // Nb. use an array for any parameters
-```
-
-***
-
-#### Logging errors
-
-```javascript
-emit('module:error', 'message', 'file.js');
-```
-
-***
-
-#### Misc
-
-Don't use underscores to denote variable/method privacy.
-
-Always allow document roots to be injected.
+#### Selecting DOM elements
 
 It's easier to write tests for, and lets us scope the selector to a small part of the DOM, which is better for performance.
 
@@ -222,6 +215,8 @@ var f = function(opts) {
 var foo = 1;
 var bar = 2;
 ```
+
+#### Variable declaration
 
 **Yay!**
 
