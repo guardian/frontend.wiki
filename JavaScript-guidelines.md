@@ -64,7 +64,7 @@ common.mediator('module:error', 'Failed to load more matches', 'more-matches.js'
 
 Multi-line your define statement as it's easier to diff. Lowercase all modules dependencies (even vendor ones) and name them after the module, camel-cased if necessary, 
 
-```
+```javascript
 define([
     'common',
     'reqwest',
@@ -89,7 +89,7 @@ How about just one module pattern.
 
 Given the object based one doesn't support multiple instances can we use this [below] for everything?
 
-```
+```javascript
 function Foo(opts) {  // --- pass options in to constructor, not init()  
 
    // variable declaration etc.
@@ -123,7 +123,7 @@ function Foo(opts) {  // --- pass options in to constructor, not init()
 
 **Boo!**
 
-```
+```javascript
 for (var i = 0, j = list.length; i<j; ++i) {
    document.cookie = list[i] + "=;path=/;expires=Thu, 01 Jan 1970 00:00:01 GMT;";
 }
@@ -131,7 +131,7 @@ for (var i = 0, j = list.length; i<j; ++i) {
 
 **Yay!**
 
-```
+```javascript
 list.forEach(function(item) { 
    document.cookie = item + "=;path=/;expires=Thu, 01 Jan 1970 00:00:01 GMT;";
 });
@@ -139,7 +139,7 @@ list.forEach(function(item) {
 
 **Boo!**
 
-```
+```javascript
 var foo = [1,2,3], query = '';
 for (var k = 0, l = foo.length; k<l; ++k) {
   query += "a=" + foo[k] + "&";
@@ -148,7 +148,7 @@ for (var k = 0, l = foo.length; k<l; ++k) {
 
 **Yay!**
 
-```
+```javascript
 var query = [1,2,3].map(function(i){
  return "a=" + i;
 }).join('&')
@@ -162,7 +162,7 @@ Using a docblock will get you shot, apparently.
 
 Though it's quite useful when it comes to _opts_ style arguments,
 
-```
+```javascript
 /*
  @param {Object} options hash of configuration options:
    prependTo   : {DOMElement}  DOM element to prepend component to
@@ -177,7 +177,7 @@ Though it's quite useful when it comes to _opts_ style arguments,
 
 #### Event emitting
 
-```
+```javascript
 emit("modules:name:event", [param1, param_2])  // Nb. use an array for any parameters
 ```
 
@@ -185,7 +185,7 @@ emit("modules:name:event", [param1, param_2])  // Nb. use an array for any param
 
 #### Logging errors
 
-```
+```javascript
 emit('module:error', 'message', 'file.js');
 ```
 
@@ -201,7 +201,7 @@ It's easier to write tests for, and lets us scope the selector to a small part o
 
 **Boo!**
 
-```
+```javascript
 var f = function() {
    document.getElementById('foo');
 }
@@ -209,7 +209,7 @@ var f = function() {
 
 **Yay!**
 
-```
+```javascript
 var f = function(opts) {
    var doc = opts.document || window.document; 
    doc.getElementById('foo');
@@ -218,21 +218,21 @@ var f = function(opts) {
 
 **Boo!**
 
-```
+```javascript
 var foo = 1;
 var bar = 2;
 ```
 
 **Yay!**
 
-```
+```javascript
 var foo = 1,
     bar = 2;
 ```
 
 **Hipster!**
 
-```
+```javascript
 var foo = 1
   , bar = 2;
 ```
