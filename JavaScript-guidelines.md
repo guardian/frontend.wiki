@@ -30,7 +30,7 @@ over
 new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], switches);
 ```
 * All methods of a modules should be private unless methods that are required externally such as `init()`.
-*Some of are modules return classes some of them don't. A modules should only be called using the 'new' constructor if there needs to be multiple instances on the page such tabs.
+*Some modules return classes, some don't. A modules should only be called using the 'new' constructor if there needs to be multiple instances on the page such as tabs.
 
 ***
 
@@ -94,7 +94,7 @@ define([
 #### Module patterns
 
 > A modules should only be called using the 'new' constructor if there needs
-> to be multiple instances on the page such tabs.
+> to be multiple instances on the page such as tabs.
 
 How about just one module pattern.
 
