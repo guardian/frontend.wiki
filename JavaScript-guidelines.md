@@ -50,7 +50,9 @@ This is a controversial one:
 common.mediator('module:error', 'Failed to load more matches', 'more-matches.js');
 ```
 
-Multi-line your define statement as it's easier to diff,
+#### Defining requirements:
+
+Multi-line your define statement as it's easier to diff. Lowercase all modules dependencies (even vendor ones) and name them after the module, camel-cased if necessary, 
 
 ```
 define([
@@ -63,6 +65,10 @@ define([
     ...
 ) {
 ```
+
+DH - Feels odd saying `new audienceScience()`. I think it's useful to differentiate between objects and classes, e.g. camelCase for `qwery`, CamelCase for `AudienceScience`
+
+#### Module patterns:
 
 > A modules should only be called using the 'new' constructor if there needs
 > to be multiple instances on the page such tabs.
@@ -97,10 +103,11 @@ function Foo(opts) {  // --- pass options in to constructor, not init()
 }
 ```
 
+#### Iteration:
 
 [Iterators](https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Array/prototype#Methods) are easier to read than for loops, 
 
-Boo!
+**Boo!**
 
 ```
 for (var i = 0, j = list.length; i<j; ++i) {
@@ -108,7 +115,7 @@ for (var i = 0, j = list.length; i<j; ++i) {
 }
 ```
 
-Yay!
+**Yay!**
 
 ```
 list.forEach(function(item) { 
@@ -116,7 +123,7 @@ list.forEach(function(item) {
 });
 ```
 
-Boo!
+**Boo!**
 
 ```
 var foo = [1,2,3], query = '';
@@ -125,7 +132,7 @@ for (var k = 0, l = foo.length; k<l; ++k) {
 }
 ```
 
-Yay!
+**Yay!**
 
 ```
 var query = [1,2,3].map(function(i){
@@ -133,7 +140,7 @@ var query = [1,2,3].map(function(i){
 }).join('&')
 ```
 
-
+#### Documentation:
 
 Using a docblock will get you shot, apparently.
 
@@ -149,30 +156,19 @@ Though it's quite useful when it comes to _opts_ style arguments,
    numVisible  : {Number}  Number of items to show when contracted
  */
 
-
-Emissions,
+#### Event emitting:
 
 ```
 emit("modules:name:event", [param1, param_2])  // Nb. use an array for any parameters
 ```
 
-Logs errors, 
+#### Logging errors:
 
 ```
 emit('module:error', 'message', 'file.js');
 ```
 
-
-
-Lowercase all modules dependencies (even vendor ones) and name them after the module, camel-cased if necessary, 
-
-```
-define(['common', 'modules/detect','modules/adverts/audience-science'], function (common, detect, audienceScience) {
-```
-
-DH - Feels odd saying `new audienceScience()`. I think it's useful to differentiate between objects and classes, e.g. camelCase for `qwery`, CamelCase for `AudienceScience`
-
-
+#### Misc:
 
 Don't use underscores to denote variable/method privacy.
 
@@ -180,7 +176,7 @@ Always allow document roots to be injected.
 
 It's easier to write tests for, and lets us scope the selector to a small part of the DOM, which is better for performance.
 
-Boo!
+**Boo!**
 
 ```
 var f = function() {
@@ -188,7 +184,7 @@ var f = function() {
    }
 ```
 
-Yay!
+**Yay!**
 
 ```
 var f = function(opts) {
@@ -197,22 +193,21 @@ var f = function(opts) {
    }
 ```
 
-
-Boo!
+**Boo!**
 
 ```
 var foo = 1;
 var bar = 2;
 ```
 
-Yay!
+**Yay!**
 
 ```
 var foo = 1,
     bar = 2;
 ```
 
-Hipster!
+**Hipster!**
 
 ```
 var foo = 1
@@ -220,7 +215,7 @@ var foo = 1
 ```
 
 
-RE: Jasmine spec's
+#### Jasmine specs:
 
 Must have a corresponding test named after the module.
 
