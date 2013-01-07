@@ -29,17 +29,15 @@ over
 ```javascript
 new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], switches);
 ```
-* All methods of a modules should be private unless methods that are required externally such as init().
+* All methods of a modules should be private unless methods that are required externally such as `init()`.
 *Some of are modules return classes some of them don't. A modules should only be called using the 'new' constructor if there needs to be multiple instances on the page such tabs.
 
 ***
 
 #### Naming conventions
 * All file and method names should be camelCased with no hyphens or underscores.
-* Shorter abbreviated names are prefered for common actions, such as:
-   *init* over *initialise*
-* Show and Hide action names are preferred if manipulating the DOM such as:
-   showFrontFixtures();
+* Shorter abbreviated names are preferred for common actions, such as `init` over `initialise`
+* Show and Hide action names are preferred if manipulating the DOM such as: `showFrontFixtures()`;
 * *Load* is preferred over *transclude* if module is handling ajax requests.
 * Don't use underscores to denote variable/method privacy.
 
@@ -89,7 +87,7 @@ define([
 ) {
 ```
 
-DH - Feels odd saying `new audienceScience()`. I think it's useful to differentiate between objects and classes, e.g. camelCase for `qwery`, CamelCase for `AudienceScience`
+> **DH** - Feels odd saying `new audienceScience()`. I think it's useful to differentiate between objects and classes, e.g. camelCase for `qwery`, CamelCase for `AudienceScience`
 
 ***
 
@@ -100,7 +98,7 @@ DH - Feels odd saying `new audienceScience()`. I think it's useful to differenti
 
 How about just one module pattern.
 
-Given the object based one doesn't support multiple instances can we use this [below] for everything?
+Given the object-based one doesn't support multiple instances can we use this [below] for everything?
 
 ```javascript
 function Foo(opts) {  // --- pass options in to constructor, not init()  
@@ -171,9 +169,7 @@ var query = [1,2,3].map(function(i){
 
 #### Documentation
 
-Using a docblock will get you shot, apparently.
-
-Though it's quite useful when it comes to _opts_ style arguments,
+Using a docblock will get you shot, apparently, though it's quite useful when it comes to `_opts_`-style arguments:
 
 ```javascript
 /*
@@ -238,18 +234,18 @@ var foo = 1
 
 * Must have a corresponding test named after the module.
 
-* Programmatically create fixture HTML using the fixtures helper
+* Programatically create fixture HTML using the fixtures helper.
 
 * Don't chain your tests. A new instance for each test of whatever you are testing is clearer.
 
-* waitsFor is more obvious than waits
+* `waitsFor` is more obvious than `waits`.
 
-* Keep everything inside beforeEach (otherwise you risk tests bleeding in to each other)
+* Keep everything inside `beforeEach` (otherwise you risk tests bleeding in to each other).
 
-* Use sinon spying over jasmine (it's got a better feature-set)
+* Use Sinon spying over Jasmine (it's got a better feature-set).
 
 * Clear the mediator listeners before all tests.
 
-* Think about why you are using waits(500) - would the test be clearer if you linearised the logic?
+* Think about why you are using `waits(500)` - would the test be clearer if you linearised the logic?
 
-* Reading globals - Eg, location, document - via injection Vs. common amd module vs read directly?
+* Reading globals - eg. `location`, `document` - via injection vs. common AMD module vs read directly?
