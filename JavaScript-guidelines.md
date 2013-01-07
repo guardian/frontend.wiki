@@ -203,8 +203,8 @@ It's easier to write tests for, and lets us scope the selector to a small part o
 
 ```
 var f = function() {
-   document.getElementById('foo')
-   }
+   document.getElementById('foo');
+}
 ```
 
 **Yay!**
@@ -213,7 +213,7 @@ var f = function() {
 var f = function(opts) {
    var doc = opts.document || window.document; 
    doc.getElementById('foo');
-   }
+}
 ```
 
 **Boo!**
@@ -241,20 +241,20 @@ var foo = 1
 
 #### Jasmine specs
 
-Must have a corresponding test named after the module.
+* Must have a corresponding test named after the module.
 
-Programmatically create fixture HTML using the fixtures helper
+* Programmatically create fixture HTML using the fixtures helper
 
-Don't chain your tests. A new instance for each test of whatever you are testing is clearer.
+* Don't chain your tests. A new instance for each test of whatever you are testing is clearer.
 
-waitsFor is more obvious than waits
+* waitsFor is more obvious than waits
 
-Keep everything inside beforeEach (otherwise you risk tests bleeding in to each other)
+* Keep everything inside beforeEach (otherwise you risk tests bleeding in to each other)
 
-Use sinon spying over jasmine (it's got a better feature-set)
+* Use sinon spying over jasmine (it's got a better feature-set)
 
-Clear the mediator listeners before all tests.
+* Clear the mediator listeners before all tests.
 
-Think about why you are using waits(500) - would the test be clearer if you linearised the logic?
+* Think about why you are using waits(500) - would the test be clearer if you linearised the logic?
 
-Reading globals - Eg, location, document - via injection Vs. common amd module vs read directly?
+* Reading globals - Eg, location, document - via injection Vs. common amd module vs read directly?
