@@ -205,14 +205,14 @@ var f = function(opts) {
 }
 ```
 
+#### Variable declaration
+
 **Boo!**
 
 ```javascript
 var foo = 1;
 var bar = 2;
 ```
-
-#### Variable declaration
 
 **Yay!**
 
