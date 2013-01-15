@@ -45,7 +45,7 @@ new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], s
 
 #### Events
 This is a controversial one:
-* EventEmitter pub/sub is expensive, and makes modules harder to read. Therefore, a module should only emit and event if it is required for cross app/module communication or testing, and not for internal communication.
+* EventEmitter pub/sub is expensive, and makes modules harder to read. Therefore, a module should only emit an event if it is required for cross app/module communication or testing, and not for internal communication.
 * EventEmitter itself even warns if we go over a certain amount of events globally.
 
 **Use an array for any parameters:**
