@@ -55,3 +55,28 @@ More information about BEM and its benefits in this short blog post: [Fifty Shad
 * As SMACSS suggests, if you find yourself using parent selectors to change something (eg `.module-foo .module-bar-heading`, you're doing it wrong -- subclass it! Add a class of `.module-foo__heading` (or whatever with the BEM notation) to the thing you're targeting rather than creating future headaches by writing unpredictable selectors with high specificity. This may feel "wrong" at first but gradually becomes second nature and allows much more confident use of CSS.
 
 * We declare any mixins at the top of the CSS declaration block -- this means that if we want to override any of the properties of the mixed-in class, we can do so below.
+
+## Comments
+
+Our commenting style is inspired by JavaDoc for the most part.
+
+```scss
+/* ==========================================================================
+   I am an important banner
+   ========================================================================== */
+
+/* I am a delimiter
+   ========================================================================== */
+
+/**
+ * I am a documentation block
+ * of maximum 80 characters per line
+ * for readability reasons
+ */
+
+.element {
+    zoom: 1; /* I describe what is going on here */
+    @include transform(translateZ(0)); // Same here, but not visible in output
+                                       // and on multiple lines
+}
+```
