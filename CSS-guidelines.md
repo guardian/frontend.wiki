@@ -35,7 +35,7 @@ We would have:
 .navigation__item--active {}
 ```
 
-More information about BEM and its benefits in this short blog post: [Fifty Shades of BEM](http://blog.kaelig.fr/post/48196348743/fifty-shades-of-bem).
+More information about BEM and its benefits in this short blog post: [Fifty Shades of BEM](http://blog.kaelig.fr/post/48196348743/fifty-shades-of-bem). Find some more examples in Nicolas Gallagher's [Suitcss component naming guidelines](https://github.com/suitcss/suit/blob/master/doc/components.md).
 
 ## Project specific CSS guidelines
 **(Should be used only when appropriate, alongside the rules above.)**
