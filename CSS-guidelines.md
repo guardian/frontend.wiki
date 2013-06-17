@@ -10,6 +10,33 @@ These can be found [as part of Pasteup's CSS guidelines](https://github.com/guar
 
 If working on anything non-trivial (eg. hundreds of lines or more of CSS and/or multiple CSS files), we encourage the use of @snookca's [SMACSS framework](http://smacss.com/). This is well-documented on the official site, but we also offer [a brief internal version](https://github.com/guardian/frontend/wiki/SMACSS:-architecture-principles-for-CSS), too.
 
+As for naming conventions, we use a [BEM](http://www.bem.info)-like notation.
+
+BEM stands for Block, Element, Modifier.
+
+- Block (e.g.: navigation)
+- Element (e.g.: item)
+- Modifier (e.g.: active)
+
+With this naming convention:
+
+```css
+component-name {}
+component-name--modifier-name {}
+component-name__sub-object {}
+component-name__sub-object--modifier-name {}
+```
+
+We would have:
+
+```css
+.navigation {}
+.navigation__item {}
+.navigation__item--active {}
+```
+
+More information about BEM and its benefits in this short blog post: [Fifty Shades of BEM](http://blog.kaelig.fr/post/48196348743/fifty-shades-of-bem).
+
 ## Project specific CSS guidelines
 **(Should be used only when appropriate, alongside the rules above.)**
 
@@ -19,12 +46,12 @@ If working on anything non-trivial (eg. hundreds of lines or more of CSS and/or 
 
 * We use single element selectors sparingly, if at all. Save these for reset/normalise stylesheets. This is standard SMACSS philosophy.
 
-* We have a single `vars.less` file which contains any CSS variables we'd like to declare. Add yours there. These are currently grouped into themes (eg. colours, zones, box model values etc) and we try to order them alphabetically within these groups for ease of reference. Don't declare variables in individual LESS files; this just makes them harder to maintain and track down, and can introduce problems with how Play framework parses and concatenates LESS files.
+* We have a single `_vars.scss` file which contains any CSS variables we'd like to declare. Add yours there. These are currently grouped into themes (eg. colours, zones, box model values etc.) and we try to order them alphabetically within these groups for ease of reference. Don't declare variables in individual Sass files unless completely module-specific; this just makes them harder to maintain and track down, and can introduce problems with how Play framework parses and concatenates Sass files.
 
-* We only use `@import` statements in our single `main.less` file, not in individual files. Since these files are all concatenated together anyway there's no benefit to doing this in `@import`ed files, and this approach makes debugging more difficult as you follow chains of `@import`s for the rest of your life.
+* We only use `@import` statements in files in the root of the `stylesheets` directory, like `global.scss`. Not in files contained in sub-directories.
 
-* We document any classes defined in `helpers.less` in our style guide to indicate what they do, and as a kind of vocabulary for new developers to learn how to solve common tasks (clearfix, JS-only content, etc).
+* We document any classes defined in `_helpers.scss` in our style guide to indicate what they do, and as a kind of vocabulary for new developers to learn how to solve common tasks (clearfix, JS-only content, etc).
 
-* As SMACSS suggests, if you find yourself using parent selectors to change something (eg `.module-foo .module-bar-heading`, you're doing it wrong -- subclass it! Add a class of `.module-foo-heading` (or whatever) to the thing you're targeting rather than creating future headaches by writing unpredictable selectors with high specificity. This may feel "wrong" at first but gradually becomes second nature and allows much more confident use of CSS.
+* As SMACSS suggests, if you find yourself using parent selectors to change something (eg `.module-foo .module-bar-heading`, you're doing it wrong -- subclass it! Add a class of `.module-foo__heading` (or whatever with the BEM notation) to the thing you're targeting rather than creating future headaches by writing unpredictable selectors with high specificity. This may feel "wrong" at first but gradually becomes second nature and allows much more confident use of CSS.
 
 * We declare any mixins at the top of the CSS declaration block -- this means that if we want to override any of the properties of the mixed-in class, we can do so below.
