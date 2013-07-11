@@ -1,13 +1,18 @@
+Dear NGW Devs, 
+Please copy and paste this checklist into your pull request and issue where necessary.
+Yours Sincerely,
+Kay
+
 ```
-## Web
+## Browser testing
+### Desktop
 - [ ] IE 10
 - [ ] IE 9
 - [ ] Firefox 15+
 - [ ] Chrome 
 - [ ] Safari 5+
 
-
-## Mobile
+### Mobile / Tablet
 - [ ] Safari iOS 4+
 - [ ] Android 4.0+
 - [ ] Chrome Android
