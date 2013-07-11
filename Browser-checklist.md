@@ -1,7 +1,19 @@
+
+Web
 ```
-- [ ] Opera
-- [ ] IE7
-- [ ] Firefox
-- [ ] Chrome
-- [ ] Safari
+- [ ] IE 10
+- [ ] IE 9
+- [ ] Firefox 15+
+- [ ] Chrome 
+- [ ] Safari 5+
+```
+
+Mobile
+```
+- [ ] Safari iOS 4+
+- [ ] Android 4.0+
+- [ ] Chrome Android
+- [ ] Firefox Android
+- [ ] Blackberry 7+
+- [ ] Windows IE 9+
 ```
