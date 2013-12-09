@@ -2,35 +2,17 @@ Notes on what constitutes an article, with lots of examples. Basically test case
 
 This page is also available at http://bit.ly/guhtml5g (for easy access on phones)
 
-# To Do
-
-- Need to agree the grid up to desktop.
-- Debate - related along the side Vs. at the foot of the article
-- <title> element needs to contain guardian.co.uk (?)
-- Hi-res version of logo
-- HTML & icons for home screens
-- Agree measure (line-height, length etc.) for landscape modes
-- Integrate section colours
-- Missing crumbtrail (Eg, Sport -> Football -> Man Utd)
-- Dates on related links ?
-- Story packages as a grid on landscape.
-- Windows 9.x struggles to render articles - conditional comments, paragraphs screwed, ajax not working, heading typeface support etc.
-- Debate :- inline images need top float under a certain width, stretch over a certain width.
-- Typography needs agreeing up to extended resolution
-- Egyptian & Guardian Title font - what do we want?
-- Debate :- Series and Blogs internal navigation - do we need it?
-
 # Related / Story packages
 
 More on
 -------
 
-- http://m.gucode.co.uk/sport/2012/jul/26/london-2012-athletes-anti-doping
+- http://m.code.dev-theguardian.com/sport/2012/jul/26/london-2012-athletes-anti-doping
 
 Related
 -------
 
-- http://m.gucode.co.uk/sport/2012/jul/27/london-2012-team-gb-clark-lenzly
+- http://m.code.dev-theguardian.com/sport/2012/jul/27/london-2012-team-gb-clark-lenzly
 
 # Articles
 
@@ -40,64 +22,71 @@ Standard
 Includes :- headline, standfirst, date, main image + caption, body copy,
 contributor/byline + image
 
-- http://m.gucode.co.uk/law/2012/jul/27/twitter-joke-trial-high-court
-- http://m.gucode.co.uk/football/blog/2012/may/10/signing-of-season-premier-league 
+- http://m.code.dev-theguardian.com/law/2012/jul/27/twitter-joke-trial-high-court
+- http://m.code.dev-theguardian.com/football/blog/2012/may/10/signing-of-season-premier-league 
 
 Odd body formatting examples
 ----------------------------
 
-- http://m.gucode.co.uk/uk/2012/jul/26/ira-northern-ireland-dissident-republican-groups - bold, headings
-- http://m.gucode.co.uk/sport/2012/jul/20/cricket - unreadable image
-- http://m.gucode.co.uk/football/2012/may/04/squad-sheets-wolverhampton-wanderers-everton
-- http://m.gucode.co.uk/crosswords/crossword-blog/2012/jul/26/top-10-crosswords-fiction-olivers-travels - embedded images, heading, quote
-- http://m.gucode.co.uk/sport/london-2012-olympics-blog/2012/jul/19/london-olympics-helpline-ask-questions - small inline images
-- http://m.gucode.co.uk/media/greenslade/2012/jul/25/rupert-murdoch-national-newspapers - odd shape images
-- http://m.gucode.co.uk/football/2012/jul/26/the-fiver-team-gb-olympics -  sign ups, betfair advert, link in standfirst etc.
-- http://m.gucode.co.uk/lifeandstyle/2012/jul/27/arab-women-sport-no-more-barriers - italics at bottom
-- http://m.gucode.co.uk/travel/2012/jul/23/50-free-things-to-do-london - long lists of things, lots of images, captions/bullet lists spacing.
+- http://m.code.dev-theguardian.com/uk/2012/jul/26/ira-northern-ireland-dissident-republican-groups - bold, headings
+- http://m.code.dev-theguardian.com/sport/2012/jul/20/cricket - unreadable image
+- http://m.code.dev-theguardian.com/football/2012/may/04/squad-sheets-wolverhampton-wanderers-everton
+- http://m.code.dev-theguardian.com/crosswords/crossword-blog/2012/jul/26/top-10-crosswords-fiction-olivers-travels - embedded images, heading, quote
+- http://m.code.dev-theguardian.com/sport/london-2012-olympics-blog/2012/jul/19/london-olympics-helpline-ask-questions - small inline images
+- http://m.code.dev-theguardian.com/media/greenslade/2012/jul/25/rupert-murdoch-national-newspapers - odd shape images
+- http://m.code.dev-theguardian.com/football/2012/jul/26/the-fiver-team-gb-olympics -  sign ups, betfair advert, link in standfirst etc.
+- http://m.code.dev-theguardian.com/lifeandstyle/2012/jul/27/arab-women-sport-no-more-barriers - italics at bottom
+- http://m.code.dev-theguardian.com/travel/2012/jul/23/50-free-things-to-do-london - long lists of things, lots of images, captions/bullet lists spacing.
 
 Many inline images
 ------------------
 
-- http://m.gucode.co.uk/lifeandstyle/wordofmouth/2012/jul/26/how-to-cook-perfect-pea-soup
+- http://m.code.dev-theguardian.com/lifeandstyle/wordofmouth/2012/jul/26/how-to-cook-perfect-pea-soup
 
 Block quote
 -----------
 
-- http://m.gucode.co.uk/news/datablog/2010/apr/30/credit-ratings-country-fitch-moodys-standard - quotes, bullets in standfirst
-- http://m.gucode.co.uk/stage/theatreblog/2012/jul/20/stage-reader-reviews-timon-of-athens - lots of quotes
+- http://m.code.dev-theguardian.com/news/datablog/2010/apr/30/credit-ratings-country-fitch-moodys-standard - quotes, bullets in standfirst
+- http://m.code.dev-theguardian.com/stage/theatreblog/2012/jul/20/stage-reader-reviews-timon-of-athens - lots of quotes
 
 Review stars
 ------------
 
-- http://m.gucode.co.uk/music/2012/jul/26/olympic-torch-relay-finale-hyde-park
+- http://m.code.dev-theguardian.com/music/2012/jul/26/olympic-torch-relay-finale-hyde-park
 
 Bullet list
 -----------
 
-- http://m.gucode.co.uk/artanddesign/2012/jul/25/share-your-art-sport - plain bullet list
+- http://m.code.dev-theguardian.com/artanddesign/2012/jul/25/share-your-art-sport - plain bullet list
 
 Mailto
 ------
 
-- http://m.gucode.co.uk/artanddesign/2012/jul/25/share-your-art-sport
+- http://m.code.dev-theguardian.com/artanddesign/2012/jul/25/share-your-art-sport
 
 Footnotes with internal anchors (at bottom)
----------
+-------------------------------------------
 
-- http://m.gucode.co.uk/music/2012/jul/26/wallace-gromit-composer-concerto-proms - the 'Back to article' links
+- http://m.code.dev-theguardian.com/music/2012/jul/26/wallace-gromit-composer-concerto-proms - the 'Back to article' links
 
 Page furniture
 --------------
 
 Include branding (Eg, 'football blog') and crumb trail (Sport -> Football -> Man Utd)
 
-- http://m.gucode.co.uk/football/blog/2012/jul/26/manchester-united-glazers-new-york
+- http://m.code.dev-theguardian.com/football/blog/2012/jul/26/manchester-united-glazers-new-york
+
+Witness
+-------
+
+- http://m.code.dev-theguardian.com/music/musicblog/2013/jun/27/glastonbury-2013-festival-liveblog-thursday1 - Live blog with witness posts
+- http://m.code.dev-theguardian.com/lifeandstyle/the-running-blog/2013/aug/05/competition-win-gps-running-watch - Article with "Contribute with Guardian Witness" badge
+
 
 Standalone pages
 ----------------
 
-- http://m.gucode.co.uk/mobile/ipad/eyewitness
+- http://m.code.dev-theguardian.com/mobile/ipad/eyewitness
 
 # Not in API
 
@@ -106,30 +95,30 @@ I.e. We need to explicitly check whether these things are excluded and make sens
 Table
 -----
 
-- http://m.gucode.co.uk/sport/datablog/2012/jul/26/london-2012-olympics-money
+- http://m.code.dev-theguardian.com/sport/datablog/2012/jul/26/london-2012-olympics-money
 
 Embedded video
 --------------
 
-- http://m.gucode.co.uk/music/2012/jul/26/peter-gabriel-30-years-womad
+- http://m.code.dev-theguardian.com/music/2012/jul/26/peter-gabriel-30-years-womad
 
 Competitions
 ------------
 
-- http://m.gucode.co.uk/football/competition/2012/may/04/win-premier-league-tickets
+- http://m.code.dev-theguardian.com/football/competition/2012/may/04/win-premier-league-tickets
 
 Fact boxes
 ----------
 
-- http://m.gucode.co.uk/film/2012/jul/26/dr-seuss-the-lorax-review
-- http://m.gucode.co.uk/stage/2012/jul/26/rouge-review-cambodia-dance
+- http://m.code.dev-theguardian.com/film/2012/jul/26/dr-seuss-the-lorax-review
+- http://m.code.dev-theguardian.com/stage/2012/jul/26/rouge-review-cambodia-dance
 
 Article navigation
 ------------------
 
-- http://m.gucode.co.uk/tv-and-radio/2012/jul/26/john-adams-next-box-set
+- http://m.code.dev-theguardian.com/tv-and-radio/2012/jul/26/john-adams-next-box-set
 - series
-- http://m.gucode.co.uk/crosswords/crossword-blog/2012/jul/26/top-10-crosswords-fiction-olivers-travels
+- http://m.code.dev-theguardian.com/crosswords/crossword-blog/2012/jul/26/top-10-crosswords-fiction-olivers-travels
 blog
-- http://m.gucode.co.uk/football/2012/apr/14/liverpool-everton-fa-cup
+- http://m.code.dev-theguardian.com/football/2012/apr/14/liverpool-everton-fa-cup
 - tabs for football stats
