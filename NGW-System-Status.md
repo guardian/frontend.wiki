@@ -4,7 +4,7 @@ For more detail you can use the [radiator](https://frontend.gutools.co.uk/radiat
 
 ### Thursday, 3 April 2014 - 1:30pm
 
-- _All systems is operating normally._
+- _All system are operating normally._
 
 ### Friday, 28 March 2014 - 11:00am
 
