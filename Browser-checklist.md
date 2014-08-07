@@ -13,7 +13,7 @@ Kay
 - [ ] Safari 5+
 
 ### Mobile / Tablet
-- [ ] Safari iOS 4.3+
+- [ ] Safari iOS 5+
 - [ ] Android 4.0+
 - [ ] Chrome Android
 - [ ] Firefox Android
