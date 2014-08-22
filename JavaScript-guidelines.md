@@ -35,7 +35,8 @@ new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], s
 ***
 
 #### Naming conventions
-* All file and method names should be camelCased with no hyphens or underscores.
+* Method names should be camelCased with no hyphens or underscores.
+* File names should be lowercase and hyphenated
 * Shorter abbreviated names are preferred for common actions, such as `init` over `initialise`
 * Show and Hide action names are preferred if manipulating the DOM such as: `showFrontFixtures()`;
 * *Load* is preferred over *transclude* if module is handling ajax requests.
@@ -54,12 +55,6 @@ This is a controversial one:
 emit("modules:name:event", [param1, param_2]);
 ```
 
-**Logging errors:**
-
-```javascript
-emit('module:error', 'message', 'file.js');
-```
-
 ***
 
 #### Logging
@@ -73,21 +68,30 @@ common.mediator('module:error', 'Failed to load more matches', 'more-matches.js'
 
 #### Defining requirements
 
-Multi-line your define statement as it's easier to diff. Lowercase all modules dependencies (even vendor ones) and name them after the module, camel-cased if necessary, 
+Multi-line your define statement as it's easier to diff. Group by 3rd-party libs first, lodash functions, common utils and finally common modules (each group alphabetised).
+If the module is a 'class', i.e. user calls new, variable should be `CamelCase`, else if it's a function or object, `camelCase`
 
 ```javascript
 define([
-    'common',
-    'reqwest',
-    ...
+    'bonzo',
+    'qwery',
+    'lodash/collections/filter',
+    'lodash/objects/assign',
+    'common/utils/_',
+    'common/utils/storage',
+    'common/modules/analytics/mvt-cookie',
+    'common/modules/experiments/tests/high-commercial-component'
 ], function (
-    common,
-    reqwest,
-    ...
+    bonzo,
+    qwery,
+    filter,
+    assign,
+    _,
+    storage,
+    mvtCookie,
+    HighCommercialComponent
 ) {
 ```
-
-> **DH** - Feels odd saying `new audienceScience()`. I think it's useful to differentiate between objects and classes, e.g. camelCase for `qwery`, CamelCase for `AudienceScience`
 
 ***
 
@@ -165,6 +169,8 @@ var query = [1,2,3].map(function(i){
 }).join('&')
 ```
 
+Though to allow modules to be used for browsers that don't cut the mustard, it's safer to use [lodash's](lodash.com/docs) versions of these functions
+
 ***
 
 #### Documentation
@@ -204,6 +210,8 @@ var f = function(opts) {
    doc.getElementById('foo');
 }
 ```
+
+Though, of course, use [qwery](https://github.com/ded/qwery) for your element traversal, and [bonzo](https://github.com/ded/bonzo) for your manipulation
 
 #### Variable declaration
 
