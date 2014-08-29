@@ -5,6 +5,8 @@ We have a couple of JS-specific guides: a general, global style guide, and then 
 
 This can be found [as part of Pasteup's JavaScript conventions](https://github.com/guardian/pasteup/blob/master/js/README.md).
 
+Generally, follow [Crockford's style guide](http://javascript.crockford.com/code.html)
+
 ## Project specific JavaScript guidelines
 (To be used within the Frontend project, and anywhere else with sympathetic JS)
 
