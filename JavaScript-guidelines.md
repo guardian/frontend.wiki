@@ -1,7 +1,6 @@
 We have a couple of JS-specific guides: a general, global style guide, and then a project-specific one.
 
 ## General JavaScript style guide
-**(Ideally used across all Guardian products)**
 
 This can be found [as part of Pasteup's JavaScript conventions](https://github.com/guardian/pasteup/blob/master/js/README.md).
 
@@ -17,22 +16,22 @@ Discussion on these conventions is encouraged ;)  and please feel free to add mo
 ***
 
 #### Module initialising
-* If module requires multiple parameter/arguments to initialise, a single object with named keys is prefered i.e: 
+* If module requires multiple parameter/arguments to initialise, a single object with named keys is prefered e.g: 
 
 ```javascript
 new AutoUpdate({
      path: window.location.pathname,
      delay: 10000,
-     attachTo: qwery(".matches-container")[0],
+     attachTo: qwery('.matches-container')[0],
      switches: switches
 }).init();
 ```
 over
 ```javascript
-new AutoUpdate(indow.location.pathname, 10000, qwery(".matches-container")[0], switches);
+new AutoUpdate(window.location.pathname, 10000, qwery('.matches-container')[0], switches).init();
 ```
 * All methods of a modules should be private unless methods that are required externally such as `init()`.
-*Some modules return classes, some don't. A modules should only be called using the 'new' constructor if there needs to be multiple instances on the page such as tabs.
+* Some modules return classes, some don't. A modules should only be called using the 'new' constructor if there needs to be multiple instances on the page such as tabs.
 
 ***
 
@@ -54,24 +53,15 @@ This is a controversial one:
 **Use an array for any parameters:**
 
 ```javascript
-emit("modules:name:event", [param1, param_2]);
-```
-
-***
-
-#### Logging
-* All defensive error situation should be logged using the error module:
-
-```javascript
-common.mediator('module:error', 'Failed to load more matches', 'more-matches.js');
+emit('modules:name:event', [param1, param_2]);
 ```
 
 ***
 
 #### Defining requirements
 
-Multi-line your define statement as it's easier to diff. Group by 3rd-party libs first, lodash functions, common utils and finally common modules (each group alphabetised).
-If the module is a 'class', i.e. user calls new, variable should be `CamelCase`, else if it's a function or object, `camelCase`
+Multi-line your define statement as it's easier to diff. Group by 3rd-party libs, lodash functions, common utils and finally common modules (each group alphabetised).
+If the module is a 'class', i.e. user calls new, variable should be `PascalCase`, else if it's a function or object, `camelCase`
 
 ```javascript
 define([
@@ -171,7 +161,7 @@ var query = [1,2,3].map(function(i){
 }).join('&')
 ```
 
-Though to allow modules to be used for browsers that don't cut the mustard, it's safer to use [lodash's](lodash.com/docs) versions of these functions
+**Note:** to allow modules to be used for browsers that don't cut the mustard, it's safer to use [lodash's](lodash.com/docs) versions of these functions
 
 ***
 
