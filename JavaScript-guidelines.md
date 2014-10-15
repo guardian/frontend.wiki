@@ -60,7 +60,7 @@ emit('modules:name:event', [param1, param_2]);
 
 #### Defining requirements
 
-Multi-line your define statement as it's easier to diff. Group by 3rd-party libs, lodash functions, common utils and finally common modules (each group alphabetised).
+Multi-line your define statement as it's easier to diff. Group by 3rd-party libs, lodash functions, common utils, common modules, bootstraps and finally plugin dependencies (each group alphabetised).
 If the module is a 'class', i.e. user calls new, variable should be `PascalCase`, else if it's a function or object, `camelCase`
 
 ```javascript
@@ -72,7 +72,9 @@ define([
     'common/utils/_',
     'common/utils/storage',
     'common/modules/analytics/mvt-cookie',
-    'common/modules/experiments/tests/high-commercial-component'
+    'common/modules/experiments/tests/high-commercial-component',
+    'bootstraps/article',
+    'text!facia/views/button-show-more.html'
 ], function (
     bonzo,
     qwery,
@@ -81,7 +83,9 @@ define([
     _,
     storage,
     mvtCookie,
-    HighCommercialComponent
+    HighCommercialComponent,
+    article,
+    buttonShowMoreHtml
 ) {
 ```
 
