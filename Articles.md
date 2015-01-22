@@ -7,7 +7,7 @@ This page is also available at http://bit.ly/guhtml5g (for easy access on phones
 More on
 -------
 
-- http://m.code.dev-theguardian.com/sport/2012/jul/26/london-2012-athletes-anti-doping
+- http://m.code.dev-theguardian.com/lifeandstyle/2012/feb/01/top-five-regrets-of-the-dying
 
 Related
 -------
