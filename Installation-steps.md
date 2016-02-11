@@ -1,8 +1,31 @@
-# Manual Installation
+# Quick-start guide
+1. [Local Test Server setup](#local-test-server-setup)
+* [IDE Setup](#ide-setup)
+* [Troubleshooting](#troubleshooting)
+* [Optional steps](#optional-steps)
+* [Useful information and hints](#useful-information-and-hints)
+* [Additional Documentation](#additional-documentation)
 
+# Local Test Server setup
+You need a Mac or Linux PC (Ubuntu).
+
+Before checking out the repository you may need to [add an SSH key to your GitHub account](https://help.github.com/articles/generating-ssh-keys/).
+
+## Automatic
+1. Check out the repository:
+
+    ```
+    git clone git@github.com:guardian/frontend.git
+    cd frontend
+    ```
+
+2. Run ```./setup.sh``` to install dependencies and compile assets
+3. All being well, you should be able to [run the app](#run-the-app) (make sure you have the latest version of java)
+
+## Manual
 Install each of the things listed below:
 
-## Configuration files
+### Configuration files
 
 You need 4 files on your machine.
 
@@ -13,7 +36,7 @@ STAGE=DEV
 
 * `~/.gu/frontend.properties`
 
-	[frontend.properties](https://drive.google.com/a/guardian.co.uk/#search/frontend.properties) contains the content.
+  [frontend.properties](https://drive.google.com/a/guardian.co.uk/#search/frontend.properties) contains the content.
 
     Ask your team mates to share it with you if you don't get any results.
 
@@ -26,20 +49,20 @@ region = eu-west-1
 
 * `~/.aws/credentials`
 
-	Ask your team mate to create an account for you and securely send you the access key. For security, you must enable MFA - ask if you're not sure what this means.
+  Ask your team mate to create an account for you and securely send you the access key. For security, you must enable MFA - ask if you're not sure what this means.
 ```
 [nextgen]
 aws_access_key_id=[YOUR_AWS_ACCESS_KEY]
 aws_secret_access_key=[YOUR_AWS_SECRET_ACCESS_KEY]
 ```
 
-## [Homebrew](http://brew.sh/)
+### [Homebrew](http://brew.sh/)
 
 This is needed on Mac only:
 ```bash
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
-## A JDK
+### A JDK
 
 Ubuntu: Java 8 is required, but only OpenJDK 7 is available in the official Ubuntu repo. Install Java 8 as below.
 
@@ -53,7 +76,7 @@ sudo apt-get -y install oracle-java8-installer
 
 Mac: Install from [Oracle web site](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
-## [Node.js](https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager)
+### [Node.js](https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager)
 
 Ubuntu:
 ```bash
@@ -65,27 +88,27 @@ Mac:
 brew install node
 ```
 
-## Grunt (build tool)
+### Grunt (build tool)
 
 Ubuntu/Mac:
 ```
 sudo npm -g install grunt-cli
 ```
 
-## Ruby >= v1.9.x (use `ruby -v` to check if you have it installed)
+### Ruby >= v1.9.x (use `ruby -v` to check if you have it installed)
 
 Ubuntu:
 ```
 sudo apt-get install ruby ruby-dev
 ```
-## [Bundler](http://gembundler.com/)
+### [Bundler](http://gembundler.com/)
 
 Ubuntu/Mac:
 ```
 sudo gem install bundler
 ```
 
-## Xcode (if on a Mac, one of the Node modules requires it)
+### Xcode (if on a Mac, one of the Node modules requires it)
 
 This is needed on Mac only:
 https://itunes.apple.com/gb/app/xcode/id497799835
@@ -97,7 +120,7 @@ echo 'export PATH="/usr/local/bin:$PATH"' >> ~/.bash_profile
 ```
 Quit Terminal, relaunch it and check that `git --version` outputs `2.1.3` or newer.
 
-## [libpng](http://libpng.org/pub/png/libpng.html)
+### [libpng](http://libpng.org/pub/png/libpng.html)
 
 Ubuntu:
 ```
@@ -108,7 +131,7 @@ Mac:
 brew install libpng
 ```
 
-## The frontend code
+### The frontend code
 Note: Remember to see [Troubleshooting](#troubleshooting) below if you have any issues.
 
 ```
@@ -139,3 +162,46 @@ After this, you can compile the assets:
 ```
 make compile
 ```
+## Run the app
+In another console, run the supplied bash script [sbt]. The dot and slash are important in this command.
+```
+./sbt
+```
+Wait for SBT to be up and running. This may take 15 mins or so to start the first time - you'll know
+it's done when you get a prompt. If it is your first time, compile the project.
+```
+compile
+```
+Switch project by typing
+```
+project dev-build
+```
+Then run the project locally by typing
+```
+run
+```
+This also can take a while the first time.
+
+Now check that you are up and running by hitting the following URLs:
+
+* [http://localhost:9000/media](http://localhost:9000/media)
+* [http://localhost:9000/media/2012/dec/05/newspaper-editors-sign-up-leveson](http://localhost:9000/media/2012/dec/05/newspaper-editors-sign-up-leveson)
+* [http://localhost:9000/news/gallery/2012/dec/04/24-hours-in-pictures-gallery](http://localhost:9000/news/gallery/2012/dec/04/24-hours-in-pictures-gallery)
+
+Congratulations, you have a local instance running!  Now continue on to set up your IDE.
+
+## IDE setup
+You need a copy of the source code from above. If not, run this command:
+```
+git clone git@github.com:guardian/frontend.git
+```
+
+### EditorConfig plugin
+
+Install to your IDE from http://editorconfig.org/#download
+
+### IntelliJ metadata
+To create project files for use in IntelliJ, you need to make sure you install the Scala plugin from Preferences->Plugins. It supports SBT and Play.
+Then load IntelliJ, then click Import project and import the directory as an SBT project. Default settings are fine, except you need to make sure you choose JDK 1.8 (under JVM - Custom) otherwise it won't import correctly - You can find the location by pasting `/usr/libexec/java_home` into your terminal.
+
+Congratulations, you are now set up to edit frontend code!  See the [Optional steps](#optional-steps) below for other things to do.
