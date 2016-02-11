@@ -205,3 +205,34 @@ To create project files for use in IntelliJ, you need to make sure you install t
 Then load IntelliJ, then click Import project and import the directory as an SBT project. Default settings are fine, except you need to make sure you choose JDK 1.8 (under JVM - Custom) otherwise it won't import correctly - You can find the location by pasting `/usr/libexec/java_home` into your terminal.
 
 Congratulations, you are now set up to edit frontend code!  See the [Optional steps](#optional-steps) below for other things to do.
+
+
+## Optional steps
+
+###NVM
+Some packages (imagemin) are not working with newest Node.js. So if you want to run multiple Node.js versions on your system you may want to use [nvm](https://github.com/creationix/nvm)
+
+###Memcached
+
+Memcached `sudo apt-get install memcached` -
+(most of the time you do not want to use it as caching makes local development harder)
+
+###Nginx
+
+If you are working on Identity or Discussion, Nginx must be installed and
+configured to correctly serve the application, please refer to
+[`/nginx/README.md`](./nginx/README.md) in this project.
+
+###Vagrant
+
+You can run the project with the supplied Vagrantfile - make sure you
+understand what Vagrant is http://www.vagrantup.com/
+
+* Make sure you have [Virtualbox](https://www.virtualbox.org/wiki/Downloads)
+and [Vagrant](http://docs.vagrantup.com/v2/installation/index.html) installed
+(on Ubuntu `sudo apt-get install virtualbox vagrant`)
+* Change directory into the folder where this README is located
+* `vagrant up` - this will take a while, make some coffee
+* You can now get onto the box by `vagrant ssh`
+* The project is located in /vagrant so `cd /vagrant`
+* `./sbt`
