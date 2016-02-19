@@ -212,24 +212,16 @@ Though, of course, use [qwery](https://github.com/ded/qwery) for your element tr
 #### Variable declaration
 
 **Boo!**
-
-```javascript
-var foo = 1;
-var bar = 2;
-```
-
-**Yay!**
-
 ```javascript
 var foo = 1,
     bar = 2;
 ```
 
-**Hipster!**
+**Hooray!**
 
 ```javascript
-var foo = 1
-  , bar = 2;
+var foo = 1;
+var bar = 2;
 ```
 
 ***
