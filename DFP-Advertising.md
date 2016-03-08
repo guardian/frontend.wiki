@@ -19,3 +19,6 @@ Header bidding (currently US-only) works along similar lines to the typical DFP 
 * The browser requests the creative and renders it itself.
 
 ![Header bidding workflow diagram](https://cloud.githubusercontent.com/assets/3148617/13568947/e35ab8cc-e45c-11e5-89a0-6413312e30e0.png)
+
+### Header bidding documentation
+* [Rubicon Fastlane Prebid Guide for Publishers](https://drive.google.com/a/guardian.co.uk/file/d/0B11IP1r10sUcdHBfWjZ5dm80VzlxMVhLZ3NsejQ4R0pIVWpF/view?usp=sharing)
