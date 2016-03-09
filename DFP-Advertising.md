@@ -4,8 +4,8 @@
 * Adverts are individually registered for whichever sizes they support across each breakpoint
 * Every advert is requested using a call to `googletag.display()`
 * A GET request to `https://securepubads.g.doubleclick.net` is made for a creative to render, with the page targeting added as URI parameters
-* DFP uses these parameters to choose between various candidate 'line items' - representing orders from advertisers. It might choose one line item because it has a high price. It might choose another because we've promised to serve so many impressions, and it's running behind. This logic is configured by the AdOps team.
-* DFP returns the creative to display, and we show it.
+* DFP uses these parameters to choose between various candidate 'line items' - representing orders from advertisers. It might choose one line item because it has a high price. It might choose another because we've promised to serve so many impressions of it, and it's running behind. This logic is configured by the AdOps team on a campaign-by-campaign basis.
+* DFP returns the creative to display.
 
 ## Header bidding
 Header bidding (currently US-only) works along similar lines to the typical DFP flow, but with an extra step before we make the request to DFP:
