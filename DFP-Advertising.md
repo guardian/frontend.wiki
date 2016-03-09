@@ -1,7 +1,7 @@
 ## How do DFP adverts work?
 * We use the DFP client library (a.k.a. "Googletag") to dispatch all of our ad requests
 * When the commercial code starts, we set up page-level targeting, including keywords, audience data and A/B test parameters.
-* Adverts are individually registered for whichever sizes they support at each breakpoint
+* Adverts are individually registered for whichever sizes they support across each breakpoint
 * Every advert is requested using a call to `googletag.display()`
 * A GET request to `https://securepubads.g.doubleclick.net` is made for a creative to render, with the page targeting added as URI parameters
 * DFP uses these parameters to choose between various candidate 'line items' - representing orders from advertisers. It might choose one line item because it has a high price. It might choose another because we've promised to serve so many impressions, and it's running behind. This logic is configured by the AdOps team.
