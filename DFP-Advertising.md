@@ -1,5 +1,5 @@
 ## How do DFP adverts work?
-* We use the DFP client library (A.K.A. "Googletag") to dispatch all of our ad requests
+* We use the DFP client library (a.k.a. "Googletag") to dispatch all of our ad requests
 * When the commercial code starts, we set up page-level targeting, including keywords, audience data and A/B test parameters.
 * Adverts are individually registered for whichever sizes they support at each breakpoint
 * Every advert is requested using a call to `googletag.display()`
