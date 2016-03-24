@@ -95,19 +95,6 @@ Ubuntu/Mac:
 sudo npm -g install grunt-cli
 ```
 
-### Ruby >= v1.9.x (use `ruby -v` to check if you have it installed)
-
-Ubuntu:
-```
-sudo apt-get install ruby ruby-dev
-```
-### [Bundler](http://gembundler.com/)
-
-Ubuntu/Mac:
-```
-sudo gem install bundler
-```
-
 ### Xcode (if on a Mac, one of the Node modules requires it)
 
 This is needed on Mac only:
