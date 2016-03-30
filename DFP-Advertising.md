@@ -20,9 +20,6 @@ Header bidding (currently US-only) works along similar lines to the typical DFP 
 
 ![Header bidding workflow diagram](https://cloud.githubusercontent.com/assets/3148617/13568947/e35ab8cc-e45c-11e5-89a0-6413312e30e0.png)
 
-### Header bidding documentation
-* [Rubicon Fastlane Prebid Guide for Publishers](https://drive.google.com/a/guardian.co.uk/file/d/0B11IP1r10sUcdHBfWjZ5dm80VzlxMVhLZ3NsejQ4R0pIVWpF/view?usp=sharing)
-
 ### Responsive adverts
 Responsive ads are implemented as 'breakout scripts'. These use DFP-side templates that wrap a blob of JSON in a script tag with a class 'breakout__script', telling the client-side script to parse the JSON and instantiate a creative with its data.
 
