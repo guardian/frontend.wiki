@@ -2,7 +2,6 @@
 1. [Local Test Server setup](#local-test-server-setup)
 * [IDE Setup](#ide-setup)
 * [Optional steps](#optional-steps)
-* [Useful information and hints](#useful-information-and-hints)
 
 # Local Test Server setup
 You need a Mac or Linux PC (Ubuntu).
@@ -221,5 +220,3 @@ and [Vagrant](http://docs.vagrantup.com/v2/installation/index.html) installed
 * You can now get onto the box by `vagrant ssh`
 * The project is located in /vagrant so `cd /vagrant`
 * `./sbt`
-
-##Useful information and hints
