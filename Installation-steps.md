@@ -24,7 +24,7 @@ Install each of the things listed below:
 
 ### Configuration files
 
-You need 4 files on your machine.
+You need 3 files on your machine.
 
 * `/etc/gu/install_vars`
 ```
@@ -41,16 +41,7 @@ STAGE=DEV
 
 ```
 [profile frontend]
-region = eu-west-1
-```
-
-* `~/.aws/credentials`
-
-  Ask your team mate to create an account for you and securely send you the access key. For security, you must enable MFA - ask if you're not sure what this means.
-```
-[frontend]
-aws_access_key_id=[YOUR_AWS_ACCESS_KEY]
-aws_secret_access_key=[YOUR_AWS_SECRET_ACCESS_KEY]
+region = eu-west-
 ```
 
 ### [Homebrew](http://brew.sh/)
