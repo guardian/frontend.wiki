@@ -205,7 +205,7 @@ Memcached `sudo apt-get install memcached` -
 
 If you are working on Identity or Discussion, Nginx must be installed and
 configured to correctly serve the application, please refer to
-[`/nginx/README.md`](./nginx/README.md) in this project.
+[`/nginx/README.md`](https://github.com/guardian/frontend/blob/master/nginx/README.md) in this project.
 
 ###Vagrant
 
