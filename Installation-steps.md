@@ -1,7 +1,13 @@
-# Quick-start guide
-1. [Local Test Server setup](#local-test-server-setup)
+# **Quick-start guide**
+1. [Obtain AWS credentials] (#obtain-aws-credentials)
+* [Local Test Server setup](#local-test-server-setup)
 * [IDE Setup](#ide-setup)
 * [Optional steps](#optional-steps)
+
+# Obtain AWS credentials
+1. Fork Janus
+2. Make your change (you can review the closed PRs for help)
+3. Submit a PR
 
 # Local Test Server setup
 You need a Mac or Linux PC (Ubuntu).
