@@ -5,8 +5,8 @@
 * [Optional steps](#optional-steps)
 
 # Obtain AWS credentials
-1. Fork Janus
-2. Make your change (you can review the closed PRs for help)
+1. Fork [Janus](https://github.com/guardian/janus) and follow the readme
+2. Make your change and push to a new branch (you can review the closed PRs for help)
 3. Submit a PR
 
 # Local Test Server setup
