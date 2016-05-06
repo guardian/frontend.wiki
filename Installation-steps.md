@@ -47,7 +47,7 @@ STAGE=DEV
 
 ```
 [profile frontend]
-region = eu-west-
+region = eu-west-1
 ```
 
 ### [Homebrew](http://brew.sh/)
