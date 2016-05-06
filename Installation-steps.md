@@ -128,11 +128,10 @@ npm install
 
 Install additional dependencies:
 ```
-bundle
 make install
 ```
 
-npm and bundle are also run by `install-dependencies.sh`.
+npm is also run by `install-dependencies.sh`.
 
 If you get an error related to `node` try using a version of `node` <= `4.xx`. You can use [`nvm`](https://github.com/creationix/nvm) to set a node version per project.
 ```
