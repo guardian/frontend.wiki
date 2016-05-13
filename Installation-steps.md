@@ -22,6 +22,7 @@ Before checking out the repository you may need to [add an SSH key to your GitHu
     cd frontend
     ```
 
+2. Get janus credentials for frontend
 2. Run ```./setup.sh``` to install dependencies and compile assets
 3. All being well, you should be able to [run the app](#run-the-app) (make sure you have the latest version of java)
 
@@ -39,9 +40,7 @@ STAGE=DEV
 
 * `~/.gu/frontend.properties`
 
-  [frontend.properties](https://drive.google.com/a/guardian.co.uk/#search/frontend.properties) contains the content.
-
-    Ask your team mates to share it with you if you don't get any results.
+  S3 has the content under template-frontend.properties.
 
 * `~/.aws/config`
 
