@@ -81,6 +81,12 @@ Mac:
 brew install node
 ```
 
+#### Node version
+
+The version of Node you want is not entirely clear. In theory Frontend should work with Node 6.x, but some people have run into problems, and had more success with Node 5.x. 
+
+If you have issues, try downgrading to 5.x. You may want to use [nvm](#nvm) to manage multiple Node installations.
+
 ### Grunt (build tool)
 
 Ubuntu/Mac:
