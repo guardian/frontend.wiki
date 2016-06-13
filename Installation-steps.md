@@ -87,6 +87,12 @@ The version of Node you want is not entirely clear. In theory Frontend should wo
 
 If you have issues, try downgrading to 5.x. You may want to use [nvm](#nvm) to manage multiple Node installations.
 
+Also of note: further down this page, somebody has written the following:
+
+>If you get an error related to node try using a version of node <= 4.xx.
+
+So you might want to try that too!
+
 ### Grunt (build tool)
 
 Ubuntu/Mac:
