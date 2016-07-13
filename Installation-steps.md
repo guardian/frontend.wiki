@@ -71,33 +71,27 @@ Mac: Install from [Oracle web site](http://www.oracle.com/technetwork/java/javas
 
 ### [Node.js](https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager)
 
+The frontend uses an `.nvmrc` which specifies Node 6.x as a requirement. If you use [NVM](https://github.com/creationix/nvm#install-script) to manage multiple versions of Node on your machine, you can just `nvm use` (or `nvm install` if you don't have 6 installed yet). 
+
+You may find it useful to add [this script](https://gist.github.com/sndrs/5940e9e8a3f506b287233ed65365befb) to your `.bash_profile` – or wherever else is appropriate for your setup – to automatically switch Node versions if an `.nvmrc` is present.
+
+If you just want to use your system Node, you'll need to install v6:
+
 Ubuntu:
 ```bash
-curl -sL https://deb.nodesource.com/setup | sudo bash -
+curl -sL https://deb.nodesource.com/setup_6.x | sudo bash -
 sudo apt-get install -y nodejs
 ```
 Mac:
 ```bash
-brew install node
+brew install node@6
 ```
-
-#### Node version
-
-The version of Node you want is not entirely clear. In theory Frontend should work with Node 6.x, but some people have run into problems, and had more success with Node 5.x. 
-
-If you have issues, try downgrading to 5.x. You may want to use [nvm](#nvm) to manage multiple Node installations.
-
-Also of note: further down this page, somebody has written the following:
-
->If you get an error related to node try using a version of node <= 4.xx.
-
-So you might want to try that too!
 
 ### Grunt (build tool)
 
 Ubuntu/Mac:
 ```
-sudo npm -g install grunt-cli
+npm -g install grunt-cli
 ```
 
 ### Xcode (if on a Mac, one of the Node modules requires it)
