@@ -14,7 +14,7 @@ You need a Mac or Linux PC (Ubuntu).
 
 Before checking out the repository you may need to [add an SSH key to your GitHub account](https://help.github.com/articles/generating-ssh-keys/). Before pushing changes you may need to [create an access token](https://help.github.com/articles/creating-an-access-token-for-command-line-use/).
 
-## Automatic
+## Automatic (recommended)
 1. Check out the repository:
 
     ```
