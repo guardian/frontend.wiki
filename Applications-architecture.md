@@ -1,9 +1,9 @@
 The Guardian frontend is a set of Play Framework 2 Scala applications.
 
+# Router
 A Nginx **router** sits in front of all the applications and dispatches every request to the appropriate service based on the requested path.
 
 # Facia
-
 Facia app is responsible for serving Front pages.
 
 Examples:
