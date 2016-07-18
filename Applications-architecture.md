@@ -94,7 +94,7 @@ Identity app is responsible for all account related endpoints (signin, register,
 [All supported routes](https://github.com/guardian/frontend/blob/master/identity/conf/routes)
 
 # Rss
-Rss app is rendering the RSS version for all Guardian content
+Rss app is rendering the RSS version for all Guardian content.
 
 [All supported routes](https://github.com/guardian/frontend/blob/master/rss/conf/routes)
 
