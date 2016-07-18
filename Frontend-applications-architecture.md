@@ -14,12 +14,12 @@ Examples:
 
 - [https://www.theguardian.com/uk/culture]()
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/facia/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/facia/conf/routes)
 
 # Article
 Article app serves all Guardian [articles](https://www.theguardian.com/world/2016/jul/18/european-leaders-urge-turkey-to-respect-rule-of-law-after-failed-coup), [live blogs](https://www.theguardian.com/sport/live/2016/jul/18/county-cricket-hampshire-v-surrey-and-more-live) or minute emails.
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/article/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/article/conf/routes)
 
 # Applications
 Applications app is responsible to serve:
@@ -46,7 +46,7 @@ Applications app is responsible to serve:
 
 - ...
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/applications/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/applications/conf/routes)
 
 # Onward
 Onward app serves related content like:
@@ -59,7 +59,7 @@ Onward app serves related content like:
 
 - Series content
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/onward/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/onward/conf/routes)
 
 # Discussion
 Discussion app is responsible to serve all content related to article comments:
@@ -70,12 +70,12 @@ Discussion app is responsible to serve all content related to article comments:
 
 - Report abuse
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/discussion/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/discussion/conf/routes)
 
 # Commercial
 Commercial app serves all commercial components (Travel offers, Masterclassses, Soulmates, Money, Book, Live events or Hosted content).
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/commercial/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/commercial/conf/routes)
 
 # Facia-Press
 Facia-press only task is to press fronts. 
@@ -87,22 +87,22 @@ Pressing tasks are also scheduled via a cron job to be triggered on a regular ba
 
 It is also possible to run a pressing task by manually sending a request to one of the supported endpoints. 
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/facia-press/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/facia-press/conf/routes)
 
 # Identity
 Identity app is responsible for all account related endpoints (signin, register, account edit, email prefs, saved for later). 
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/identity/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/identity/conf/routes)
 
 # Rss
 Rss app is rendering the RSS version for all Guardian content
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/rss/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/rss/conf/routes)
 
 # Admin
 Admin app hosts a set of dashboards and tools used by Guardian developers to monitor, manage and troubleshoot the Guardian website. 
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/admin/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/admin/conf/routes)
 
 # Admin-jobs
 Admin-jobs app has currently two endpoints to:
@@ -111,16 +111,16 @@ Admin-jobs app has currently two endpoints to:
 
 - [Get all breaking-news alert](http://api.nextgen.guardianapps.co.uk/news-alert/alerts)
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/admin-jobs/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/admin-jobs/conf/routes)
 
 # Archive
 In case none of the other apps can serve a given request, it is finally passed to the Archive app which checks if there is any redirect setup for this url or any old static content attached to it.
 
 If yes the Archive app returns this old static content or redirect, otherwise a 404 is eventually served to the client. 
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/archive/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/archive/conf/routes)
 
 # Diagnostics
 Diagnostics app is used internally to gather data and analytics from the Guardian frontend client side.
 
-[All Supported routes](https://github.com/guardian/frontend/blob/master/diagnostics/conf/routes)
+[All supported routes](https://github.com/guardian/frontend/blob/master/diagnostics/conf/routes)
