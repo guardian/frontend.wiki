@@ -82,6 +82,7 @@ Commercial app serves all commercial components (Travel offers, Masterclassses, 
 # Facia-Press
 Facia-press's only task is to press fronts. 
 _Pressing a front means creating a json representation of the front content and storing it in a S3 bucket for further use by the Facia app._
+
 Since a front page is made up of one or more pieces of content, to render a page efficiently the system reads the cached output of Facia-press to drastically improve the render time of Facia. Without Facia-Press, the Facia server would have to lookup many content IDs from Content API, causing a large amount of work to be done on Facia itself, giving the server group poor performance under load, and breaking the golden response time rule (respond in under 2000ms).
 
 Pressing happens automatically as the Facia-Press app listens to a job queue and responds to pressing requests as they occurs.
