@@ -2,7 +2,7 @@ The Guardian frontend is a set of Play Framework 2 Scala applications.
 
 A Nginx **router** sits in front of all the applications and dispatches requests to the appropriate service based on the requested path.
 
-_[Nginx router config file (Private)](https://github.com/guardian/frontend/blob/master/diagnostics/conf/routes)_
+_[Nginx router config file (Private)](https://github.com/guardian/platform/blob/master/provisioning/puppet/modules/frontend/templates/etc/nginx/router.conf.erb)_
 
 
 # Facia
