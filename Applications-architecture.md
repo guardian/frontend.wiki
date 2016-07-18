@@ -66,7 +66,7 @@ Discussion app is responsible to serve all content related to article comments:
 
 - Comments count
 
-- Discussions threads and individual comments
+- Discussion thread and individual comment
 
 - Report abuse
 
