@@ -18,6 +18,8 @@ Examples:
 
 [All supported routes](https://github.com/guardian/frontend/blob/master/facia/conf/routes)
 
+[Architectural diagram](https://github.com/guardian/frontend/blob/master/docs/fronts.md)
+
 # Article
 Article app serves all Guardian [articles](https://www.theguardian.com/world/2016/jul/18/european-leaders-urge-turkey-to-respect-rule-of-law-after-failed-coup), [live blogs](https://www.theguardian.com/sport/live/2016/jul/18/county-cricket-hampshire-v-surrey-and-more-live) or minute emails.
 
@@ -91,9 +93,9 @@ Pressing tasks are also scheduled via a cron job to be triggered on a regular ba
 
 It is also possible to run a pressing task by manually sending a request to one of the supported endpoints. 
 
-[Architectural diagram](https://github.com/guardian/frontend/blob/master/docs/fronts.md)
-
 [All supported routes](https://github.com/guardian/frontend/blob/master/facia-press/conf/routes)
+
+[Architectural diagram](https://github.com/guardian/frontend/blob/master/docs/fronts.md)
 
 # Identity
 Identity app is responsible for all account related endpoints (signin, register, account edit, email prefs, saved for later). 
