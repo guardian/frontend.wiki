@@ -91,6 +91,8 @@ Pressing tasks are also scheduled via a cron job to be triggered on a regular ba
 
 It is also possible to run a pressing task by manually sending a request to one of the supported endpoints. 
 
+[Architectural diagram](https://github.com/guardian/frontend/blob/master/docs/fronts.md)
+
 [All supported routes](https://github.com/guardian/frontend/blob/master/facia-press/conf/routes)
 
 # Identity
