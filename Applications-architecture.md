@@ -80,8 +80,9 @@ Commercial app serves all commercial components (Travel offers, Masterclassses, 
 [All supported routes](https://github.com/guardian/frontend/blob/master/commercial/conf/routes)
 
 # Facia-Press
-Facia-press only task is to press fronts. 
+Facia-press's only task is to press fronts. 
 _Pressing a front means creating a json representation of the front content and storing it in a S3 bucket for further use by the Facia app._
+Since a front page is made up of one or more pieces of content, to render a page efficiently the system reads the cached output of Facia-press to drastically improve the render time of Facia.
 
 Pressing happens automatically as the Facia-Press app listens to a job queue and responds to pressing requests as they occurs.
 
