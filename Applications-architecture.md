@@ -98,7 +98,9 @@ It is also possible to run a pressing task by manually sending a request to one 
 [Architectural diagram](https://github.com/guardian/frontend/blob/master/docs/fronts.md)
 
 # Identity
-Identity app is responsible for all account related endpoints (signin, register, account edit, email prefs, saved for later). 
+Identity app is responsible for all account related endpoints (signin, register, account edit, email prefs, saved for later).
+
+Parts of identity, including sign in and registration are now served by a separate stack in: [identity-frontend](https://github.com/guardian/identity-frontend). Old sign-in and registration pages are still within this repo, to be deprecated.
 
 [All supported routes](https://github.com/guardian/frontend/blob/master/identity/conf/routes)
 
