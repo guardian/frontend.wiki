@@ -1,8 +1,21 @@
 # **Quick-start guide**
+
+1. [Ensure your disk is encrypted] (#security)
 1. [Obtain AWS credentials] (#obtain-aws-credentials)
 * [Local Test Server setup](#local-test-server-setup)
 * [IDE Setup](#ide-setup)
 * [Optional steps](#optional-steps)
+
+# Security
+All development laptops must be encrypted. If you are not 100% sure, please ask for help.
+###Check your Mac:
+- Choose Apple menu > System Preferences
+- Security & Privacy.
+- Click the FileVault tab.
+- ensure that FileVault is enabled for your disk
+
+### Checking Linux (including desktop machines):
+Follow [this link](https://www.google.co.uk) and enter the relevant search string for your system.
 
 # Obtain AWS credentials
 1. Fork [Janus](https://github.com/guardian/janus) and follow the readme
