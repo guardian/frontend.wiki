@@ -1,20 +1,8 @@
 Welcome to the Guardian frontend wiki!
 
-# General
-* [Install The guardian frontend locally](https://github.com/guardian/frontend/wiki/Installation-steps)
-* [Applications architecture](https://github.com/guardian/frontend/wiki/Applications-architecture)
-* [Troubleshooting](https://github.com/guardian/frontend/wiki/Troubleshooting)
-* [Browsers support](https://github.com/guardian/frontend/wiki/Browser-support)
+[The documentation for the Guardian frontend can be found in the docs folder](https://github.com/guardian/frontend/tree/master/docs). Please add new documentation here.
 
-# Commercial
-* [DFP-Advertising](https://github.com/guardian/frontend/wiki/DFP-Advertising)
-* [Commercial scripts](https://github.com/guardian/frontend/wiki/Commercial-scripts)
+New to Frontend? You may want to [start here](https://github.com/guardian/frontend/tree/master/docs/01-start-here).
 
-# Misc
-* [Bookmark - Browser rendering perf](https://github.com/guardian/frontend/wiki/Browser-perf-bookmarks)
 
-# Archive (Out-of-date)
-* [Javascript guidelines](https://github.com/guardian/frontend/wiki/JavaScript-guidelines)
-* [CSS guidelines](https://github.com/guardian/frontend/wiki/CSS-guidelines)
-* [SMACSS: architecture principles for CSS](https://github.com/guardian/frontend/wiki/SMACSS:-architecture-principles-for-CSS)
-* [WebPageTest comparison](https://github.com/guardian/frontend/wiki/Speed-comparisons)
+
