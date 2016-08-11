@@ -1,1 +1,1 @@
-Moved to https://github.com/guardian/frontend/blob/master/docs/01-start-here/installation-steps.md
+Moved to https://github.com/guardian/frontend/blob/master/docs/01-start-here/01-installation-steps.md
