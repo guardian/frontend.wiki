@@ -1,1 +1,1 @@
-Moved to https://github.com/guardian/frontend/blob/master/docs/02-architecture/applications-architecture.md
+Moved to https://github.com/guardian/frontend/blob/master/docs/02-architecture/01-applications-architecture.md
