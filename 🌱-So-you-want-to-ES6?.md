@@ -6,7 +6,7 @@ The main differences between it and `static/src/javascripts-legacy` are:
 
 - All files are transpiled using `babel-preset-env`, which get us all way up to es2017 (`async/await` etc).
 - [Flow](https://flowtype.org) is enabled. Non-feature modules like `/lib/*` have typing enforced on them. Typing feature modules is encouraged although not required.
-- Stricter, es6-based linting:
+- Stricter, ES6-based linting:
   - Based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
   - Certain modules are disallowed, e.g.
      - `lodash` methods that are available natively
@@ -61,7 +61,7 @@ export const hi = "hi";
 const hi = "hi";
 export { hi };
 ```
-While es5 and es6 coexist, modules that only export one thing may look a little weird, but will be fine in es6:
+While AMD and ES6 coexist, modules that only export one thing may look a little weird, but will be fine in ES6:
 
 ```js
 // x.js
@@ -72,7 +72,7 @@ define(["./x"], function(x) {
     alert(x.x);
 });
 
-// es6
+// ES6
 import { x } from "./x";
 alert(x);
 
@@ -95,7 +95,7 @@ const a = (q: string, w: string, e: ?number): String => q + w + e;
 ```
 
 ## 💉 Tests for converted files
-Tests for files in `static/src/javascripts` should sit alongside their module, are written in es6 and are run by [Jest](https://facebook.github.io/jest), not Karma. They run alongside the legacy karma ones (till we get rid of them), with `make test`.
+Tests for files in `static/src/javascripts` should sit alongside their module, are written in ES6 and are run by [Jest](https://facebook.github.io/jest), not Karma. They run alongside the legacy karma ones (till we get rid of them), with `make test`.
 
 Adding/converting a test to use Jest makes a couple of useful things possible:
 
