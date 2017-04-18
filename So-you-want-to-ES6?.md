@@ -41,7 +41,7 @@ When conversion is complete, everything lints and you’re happy, create a PR as
 
 If you want really good peace of mind, write/update a test, and add Flow 😅 
 
-## :tophat: Code-style
+## 🎩 Code-style
 Code-style is governed by `prettier` and the lint rules. We want very much want to avoid code-style debates in PRs – if it’s possible for you to push it then you're good to go. 
 
 If something needs to be changed, it should be agreed and captured in a lint rule (either by editing the config or [adding a rule](https://github.com/guardian/frontend/tree/master/dev/eslint-plugin-guardian-frontend)).
@@ -94,7 +94,7 @@ const a = (q: string, w: string, e: ?number): String => q + w + e;
 
 ```
 
-## :syringe: Tests for converted files
+## 💉 Tests for converted files
 Tests for files in `static/src/javascripts` should sit alongside their module, are written in es6 and are run by [Jest](https://facebook.github.io/jest), not Karma. They run alongside the legacy karma ones (till we get rid of them), with `make test`.
 
 Adding/converting a test to use Jest makes a couple of useful things possible:
@@ -115,7 +115,7 @@ The value of this is that following a change, Jest will only re-run tests that i
 
 We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky :)
 
-# :computer: Working with the new files
+# 💻 Working with the new files
 Since the new location adds Flow and harder linting, you may notice more errors when validating. 
 
 `make fix` will still deal with most formatting issues, but setting up Flow and eslint in your IDE  will may make life a lot simpler (especially if you set it up to run `eslint --fix` on save).
@@ -129,6 +129,6 @@ There are a couple of plugins for the linter package in atom that make flow and 
 - [https://atom.io/packages/flow-ide]()
 - [https://atom.io/packages/linter-eslint]()
 
-# :squirrel: FAQS
+# 🐿 FAQS
 - [Why are the flow-typed lib defs checked in?](https://github.com/flowtype/flow-typed#why-do-i-need-to-commit-the-libdefs-that-flow-typed-installs-for-my-project)
 - [What are the Flow types? (Flowtype cheatsheet)](http://www.saltycrane.com/blog/2016/06/flow-type-cheat-sheet/)
