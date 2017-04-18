@@ -39,7 +39,7 @@ It will automatically pick your next module for you, apply the changes and commi
 
 When conversion is complete, everything lints and you’re happy, create a PR as normal. It’s important to bear in mind that it is still your PR – the script is there to help but the output is not guaranteed fault-free...
 
-If you want really good peace of mind, write/update a test, and add Flow :)
+If you want really good peace of mind, write/update a test, and add Flow 😅 
 
 ## Code-style
 Code-style is governed by `prettier` and the lint rules. We want very much want to avoid code-style debates in PRs – if it’s possible for you to push it then you're good to go. 
