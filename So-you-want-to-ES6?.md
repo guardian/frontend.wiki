@@ -97,9 +97,9 @@ const a = (q: string, w: string, e: ?number): String => q + w + e;
 ```
 
 ## 💉 Tests for converted files
-Tests for files in `static/src/javascripts` should sit alongside their module, are written in ES6 and are run by [Jest](https://facebook.github.io/jest), not Karma. They run alongside the legacy karma ones (till we get rid of them), with `make test`.
+Tests for files in `static/src/javascripts` should sit alongside their module, are written in ES6 and are run by [Jest](https://facebook.github.io/jest), not Karma. They run alongside the legacy karma ones as normal, with `make test`.
 
-Adding/converting a test to use Jest makes a couple of useful things possible:
+Adding/converting a test to use Jest makes a couple of useful things possible.
 
 You can run a single test with: 
 
