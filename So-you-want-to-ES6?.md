@@ -7,8 +7,8 @@ The main differences between it and `static/src/javascripts-legacy` are:
 - All files are transpiled using `babel-preset-env`, which get us all way up to es2017 (`async/await` etc).
 - Flow is enabled. Non-feature modules like `/lib/*` have typing enforced on them. Typing feature modules is encouraged although not required.
 - Stricter, es6-based linting:
- - Based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
- - Certain modules are disallowed, e.g.
+  - Based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
+  - Certain modules are disallowed, e.g.
      - `lodash` methods that are available natively
      - Polyfills that polyfill.io will provide (e.g. `Promise`)
 - Formatting is taken care of by [`prettier`](https://github.com/prettier/prettier).
