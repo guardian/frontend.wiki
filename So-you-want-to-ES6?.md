@@ -1,5 +1,7 @@
 *DRAFT*
 
+🌱 
+
 `static/src/javascripts` is now set up and ready to receive modern, clean JS. 
 
 The main differences between it and `static/src/javascripts-legacy` are:
@@ -67,7 +69,7 @@ While AMD and ES6 coexist, modules that only export one thing may look a little 
 // x.js
 export const x = "x";
 
-// es5
+// legacy
 define(["./x"], function(x) {
     alert(x.x);
 });
