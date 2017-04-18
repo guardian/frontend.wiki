@@ -39,7 +39,7 @@ It will automatically pick your next module for you, apply the changes and commi
 
 When conversion is complete, everything lints and you’re happy, create a PR as normal. It’s important to bear in mind that it is still your PR – the script is there to help but the output is not guaranteed fault-free...
 
-If you want really good peace of mind, write/update a test, and add Flow 😅 
+If you want really good peace of mind, write/update a test, and add Flow 😅.
 
 ## 🎩 Code-style
 Code-style is governed by `prettier` and the lint rules. We want very much want to avoid code-style debates in PRs – if it’s possible for you to push it then you're good to go. 
@@ -113,7 +113,7 @@ yarn test -- --watch
 
 The value of this is that following a change, Jest will only re-run tests that it needs to, not the entire suite. This should make writing tests far less painful.
 
-We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky :)
+We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky 😅.
 
 # 💻 Working with the new files
 Since the new location adds Flow and harder linting, you may notice more errors when validating. 
