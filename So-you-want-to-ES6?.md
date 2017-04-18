@@ -1,0 +1,134 @@
+*DRAFT*
+
+`static/src/javascripts` is now set up and ready to receive modern, clean JS. 
+
+The main differences between it and `static/src/javascripts-legacy` are:
+
+- All files are transpiled using `babel-preset-env`, which get us all way up to es2017 (`async/await` etc).
+- Flow is enabled. Non-feature modules like `/lib/*` have typing enforced on them. Typing feature modules is encouraged although not required.
+- Stricter, es6-based linting:
+ - Based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
+ - Certain modules are disallowed, e.g.
+     - `lodash` methods that are available natively
+     - Polyfills that polyfill.io will provide (e.g. `Promise`)
+- Formatting is taken care of by [`prettier`](https://github.com/prettier/prettier).
+- Tests live alongside their module:
+
+```bash
+/$.js
+/$.spec.js
+```
+
+
+# Converting files
+Everyone who has said they want to help converting has been allocated a group of modules in `tools/es5to6.json`. 
+
+At its most basic, converting a module ES6 simply means moving one of your allocated files from `static/src/javascripts-legacy` to the same location in `static/src/javascripts` and getting the linting to pass.
+
+However, there are a few tools that can do most of the grunt work for you, and we really want to keep as much of the git history as possible.
+
+So to (hopefully) make it easier, and to standardise the process, we’ve written a script that, in the best scenario, means you just have to check the results and PR them.
+
+To run it, just run the following from frontend root:
+
+```bash
+make es6 
+```
+
+It will automatically pick your next module for you, apply the changes and commit them one by one in a new branch. If something goes wrong, it will outline any outstanding steps that will need to be done manually.
+
+When conversion is complete, everything lints and you’re happy, create a PR as normal. It’s important to bear in mind that it is still your PR – the script is there to help but the output is not guaranteed fault-free...
+
+If you want really good peace of mind, write/update a test, and add Flow :)
+
+## Code-style
+Code-style is governed by `prettier` and the lint rules. We want very much want to avoid code-style debates in PRs – if it’s possible for you to push it then you're good to go. 
+
+If something needs to be changed, it should be agreed and captured in a lint rule (either by editing the config or [adding a rule](https://github.com/guardian/frontend/tree/master/dev/eslint-plugin-guardian-frontend)).
+
+These are some examples of rules we’ve enabled: 
+
+**Named module exports only.** In order to generate a more stable and greppable API, you should only create named exports: 
+	
+```js
+// bad
+export default "hi";
+
+// good
+export const hi = "hi";
+
+// good
+const hi = "hi";
+export { hi };
+```
+While es5 and es6 coexist, modules that only export one thing may look a little weird, but will be fine in es6:
+
+```js
+// x.js
+export const x = "x";
+
+// es5
+define(["./x"], function(x) {
+    alert(x.x);
+});
+
+// es6
+import { x } from "./x";
+alert(x);
+
+
+```
+
+
+**Prefer arrow function expressions** (unless binding requires you to use `function`). This disambiguates the two types of function by internal context and arguably creates more readable code:
+
+```js
+// bad
+function a(q: string, w: string, e: ?number): String {
+    return q + w + e;
+}
+
+// good
+const a = (q: string, w: string, e: ?number): String => q + w + e;
+
+
+```
+
+## Tests for converted files
+Tests for files in `static/src/javascripts` should sit alongside their module, are written in es6 and are run by [Jest](https://facebook.github.io/jest), not Karma. They run alongside the legacy karma ones (till we get rid of them), with `make test`.
+
+Adding/converting a test to use Jest makes a couple of useful things possible:
+
+You can run a single test with: 
+
+```bash
+yarn test regex_for_test_file
+```
+
+More usefully, you can run Jest in watch mode using: 
+
+```bash
+yarn test -- --watch
+```
+
+The value of this is that following a change, Jest will only re-run tests that it needs to, not the entire suite. This should make writing tests far less painful.
+
+We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky :)
+
+# Working with the new files
+Since the new location adds Flow and harder linting, you may notice more errors when validating. 
+
+`make fix` will still deal with most formatting issues, but setting up Flow and eslint in your IDE  will may make life a lot simpler (especially if you set it up to run `eslint --fix` on save).
+
+## IntelliJ
+In preferences, set your `Languages & Frameworks > JavaScript` to `Flow`.
+
+## Atom
+There are a couple of plugins for the linter package in atom that make flow and linting very easy to use (especially ‘fix on save’)
+
+- [https://atom.io/packages/flow-ide]()
+- [https://atom.io/packages/linter-eslint]()
+
+# FAQS
+- [Why are the flow-typed lib defs checked in?](https://github.com/flowtype/flow-typed#why-do-i-need-to-commit-the-libdefs-that-flow-typed-installs-for-my-project)
+- [What are the Flow types? (Flowtype cheatsheet)](http://www.saltycrane.com/blog/2016/06/flow-type-cheat-sheet/)
