@@ -1,6 +1,8 @@
 *DRAFT*
 
-`static/src/javascripts` is now set up and ready to receive modern, clean JS :seedling: 
+# 🌱 
+
+`static/src/javascripts` is now set up and ready to receive modern, clean JS. 
 
 The main differences between it and `static/src/javascripts-legacy` are:
 
