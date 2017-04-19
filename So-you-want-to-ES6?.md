@@ -123,21 +123,23 @@ Since the new location adds Flow and harder linting, you may notice more errors 
 `make fix` will still deal with most formatting issues, but setting up Flow and eslint in your IDE  will may make life a lot simpler (especially if you set it up to run `eslint --fix` on save).
 
 ## IntelliJ
-In preferences, set your `Languages & Frameworks > JavaScript` to `Flow`. For eslint integration, see:
+In preferences, set your `Languages & Frameworks > JavaScript` to `Flow`. 
 
-- [https://blog.jetbrains.com/webstorm/2016/08/using-external-tools]()
+For eslint integration, see:
+
+- https://blog.jetbrains.com/webstorm/2016/08/using-external-tools
 
 ## Atom
-There are a couple of plugins for the linter package in atom that make flow and linting very easy to use (especially ‘fix on save’)
+There are a couple of plugins for the linter package in atom that make flow and linting very easy to use (especially ‘fix on save’):
 
-- [https://atom.io/packages/flow-ide]()
-- [https://atom.io/packages/linter-eslint]()
+- https://atom.io/packages/flow-ide
+- https://atom.io/packages/linter-eslint
 
 ## Other IDEs
 
 A full list of eslint integrations is available at:
 
-- [http://eslint.org/docs/user-guide/integrations#editors]()
+- http://eslint.org/docs/user-guide/integrations#editors
 
 # 🙀 FAQS
 - [Why are the flow-typed lib defs checked in?](https://github.com/flowtype/flow-typed#why-do-i-need-to-commit-the-libdefs-that-flow-typed-installs-for-my-project)
