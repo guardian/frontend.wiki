@@ -117,7 +117,7 @@ The value of this is that following a change, Jest will only re-run tests that i
 
 We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky 😅.
 
-# 💻 Working with the new files
+# 🐿 Working with the new files
 Since the new location adds Flow and harder linting, you may notice more errors when validating. 
 
 `make fix` will still deal with most formatting issues, but setting up Flow and eslint in your IDE  will may make life a lot simpler (especially if you set it up to run `eslint --fix` on save).
@@ -131,6 +131,6 @@ There are a couple of plugins for the linter package in atom that make flow and 
 - [https://atom.io/packages/flow-ide]()
 - [https://atom.io/packages/linter-eslint]()
 
-# 🐿 FAQS
+# 🙀 FAQS
 - [Why are the flow-typed lib defs checked in?](https://github.com/flowtype/flow-typed#why-do-i-need-to-commit-the-libdefs-that-flow-typed-installs-for-my-project)
 - [What are the Flow types? (Flowtype cheatsheet)](http://www.saltycrane.com/blog/2016/06/flow-type-cheat-sheet/)
