@@ -110,7 +110,7 @@ yarn test regex_for_test_file
 More usefully, you can run Jest in watch mode using: 
 
 ```bash
-yarn test -- --watch
+make test-watch
 ```
 
 The value of this is that following a change, Jest will only re-run tests that it needs to, not the entire suite. This should make writing tests far less painful.
