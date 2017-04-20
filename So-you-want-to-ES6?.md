@@ -117,6 +117,22 @@ The value of this is that following a change, Jest will only re-run tests that i
 
 We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky 😅.
 
+## 🤷‍♀️ Wierdness
+
+We'd like to try and PRs that convert modules to ES6 to just the conversion. If you find something funny-looking while checking a module, you can insert a couple of hash comments which we will use to revisit code once conversion is complete:
+
+- `// #?` this code looks like it's redundant or could be improved. 
+- `// #es6` this code is necessary for the module to work in AMD-world, but should be removed once full conversion is complete
+
+If you want to clean it up yourself converting it, go ahead 😃.
+
+If you find a module that can be safely deleted, e.g. it's:
+
+- not used anywhere any more
+- is only used once and not really worth abstracting
+
+then please do go ahead and move/delete it.
+
 # 🐿 Working with the new files
 Since the new location adds Flow and harder linting, you may notice more errors when validating. 
 
