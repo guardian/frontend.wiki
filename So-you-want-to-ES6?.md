@@ -119,12 +119,14 @@ We’ll be working to move our current tests over in the coming weeks, however w
 
 ## 🤷‍♀️ Wierdness
 
-We'd like to try and PRs that convert modules to ES6 to just the conversion. If you find something funny-looking while checking a module, you can insert a couple of hash comments which we will use to revisit code once conversion is complete:
+If you find something funny-looking while checking a module, please don't fix it as part of the conversion PR. Conversion could add bugs by itself, which will be easier to isolate if we stick to conversion alone. 
+
+If you find something you want to change, you can either just do it immediately afterwards, or insert one of the following hash comments, which we will use to revisit the code once conversion is complete:
 
 - `// #?` this code looks like it's redundant or could be improved. 
-- `// #es6` this code is necessary for the module to work in AMD-world, but should be removed once full conversion is complete
+- `// #es6` this code is necessary for the module to work in AMD-world, but should be removed once full conversion is complete.
 
-If you want to clean it up yourself converting it, go ahead 😃.
+If you want to clean it up yourself after converting it, go ahead 😃.
 
 If you find a module that can be safely deleted, e.g. it's:
 
