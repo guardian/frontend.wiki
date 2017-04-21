@@ -39,6 +39,8 @@ make es6
 
 It will automatically pick your next module for you, apply the changes and commit them one by one in a new branch. If something goes wrong, it will outline any outstanding steps that will need to be done manually.
 
+**Note:** If your Git username differs to your name in `tools/es5to6.json`, running `make es6` will give you the message "You have no more modules to convert!" Please raise a Pull Request updating your name in the JSON file as well as in the generator script `tools/es5to6-files-per-user.js`. You can find your Git username by running `git config user.name` from the terminal.
+
 When conversion is complete, everything lints and you’re happy, create a PR as normal. It’s important to bear in mind that it is still your PR – the script is there to help but the output is not guaranteed fault-free...
 
 If you want really good peace of mind, write/update a test, and add Flow 😅.
