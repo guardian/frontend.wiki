@@ -130,12 +130,12 @@ If you find a module that can be safely deleted, e.g. it's:
 - not used anywhere any more
 - is only used once and not really worth abstracting
 
-then please do go ahead and move/delete it.
+then please do move/delete it.
 
 # 🐿 Working with the new files
 Since the new location adds Flow and harder linting, you may notice more errors when validating. 
 
-`make fix` will still deal with most formatting issues, but setting up Flow and eslint in your IDE  will may make life a lot simpler (especially if you set it up to run `eslint --fix` on save).
+`make fix` will still deal with most formatting issues, but setting up Flow and eslint in your IDE will may make life a lot simpler (especially if you set it up to run `eslint --fix` on save).
 
 ## IntelliJ
 In preferences, set your `Languages & Frameworks > JavaScript` to `Flow`. 
@@ -152,7 +152,7 @@ There are a couple of plugins for the linter package in atom that make flow and 
 
 ## Other IDEs
 
-A full list of eslint integrations is available at:
+A full list of `eslint` integrations is available at:
 
 - http://eslint.org/docs/user-guide/integrations#editors
 
