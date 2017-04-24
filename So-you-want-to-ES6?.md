@@ -1,14 +1,10 @@
-*DRAFT*
+## ES6 on dotcom
 
-🌱 
+The JS source for dotcom has been split between `static/src/javascripts` and `static/src/javascripts-legacy` for a the past while. The app bundles from both locations, but `legacy` contains the current, older version of our code, and non-`legacy` a modern environment that matches our ambition for our JS:
 
-`static/src/javascripts` is now set up and ready to receive modern, clean JS. 
-
-The main differences between it and `static/src/javascripts-legacy` are:
-
-- All files are transpiled using `babel-preset-env`, which get us all way up to es2017 (`async/await` etc).
+- All files are transpiled using `babel-preset-env` ( includes things all the way up to`async/await` etc).
 - [Flow](https://flowtype.org) is enabled. Non-feature modules like `/lib/*` have typing enforced on them. Typing feature modules is encouraged although not required.
-- Stricter, ES6-based linting:
+- Much  stricter linting:
   - Based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
   - Certain modules are disallowed, e.g.
      - `lodash` methods that are available natively
@@ -21,15 +17,16 @@ The main differences between it and `static/src/javascripts-legacy` are:
 /$.spec.js
 ```
 
+We think that `static/src/javascripts` is now set up and ready to receive modern, clean JS. 
 
 # 🛠 Converting files
 Everyone who has said they want to help converting has been allocated a group of modules in `tools/es5to6.json`. 
 
-At its most basic, converting a module ES6 simply means moving one of your allocated files from `static/src/javascripts-legacy` to the same location in `static/src/javascripts` and getting the linting to pass.
+At its most basic, converting a module simply means moving one of your allocated files from `static/src/javascripts-legacy` to the same location in `static/src/javascripts` and getting the linting to pass.
 
-However, there are a few tools that can do most of the grunt work for you, and we really want to keep as much of the git history as possible.
+However, there are a few tools that can do most of the grunt work, and we really want to keep as much of the git history as possible.
 
-So to (hopefully) make it easier, and to standardise the process, we’ve written a script that, in the best scenario, means you just have to check the results and PR them.
+So to (hopefully) make it easier, and to standardise the process, we’ve written a script that combines those tools, and, in the best scenario, means you just have to check the results and PR them.
 
 To run it, just run the following from frontend root:
 
@@ -38,8 +35,6 @@ make es6
 ```
 
 It will automatically pick your next module for you, apply the changes and commit them one by one in a new branch. If something goes wrong, it will outline any outstanding steps that will need to be done manually.
-
-**Note:** If your Git username differs to your name in `tools/es5to6.json`, running `make es6` will give you the message "You have no more modules to convert!" Please raise a Pull Request updating your name in the JSON file as well as in the generator script `tools/es5to6-files-per-user.js`. You can find your Git username by running `git config user.name` from the terminal.
 
 When conversion is complete, everything lints and you’re happy, create a PR as normal. It’s important to bear in mind that it is still your PR – the script is there to help but the output is not guaranteed fault-free...
 
@@ -164,3 +159,7 @@ A full list of eslint integrations is available at:
 # 🙀 FAQS
 - [Why are the flow-typed lib defs checked in?](https://github.com/flowtype/flow-typed#why-do-i-need-to-commit-the-libdefs-that-flow-typed-installs-for-my-project)
 - [What are the Flow types? (Flowtype cheatsheet)](http://www.saltycrane.com/blog/2016/06/flow-type-cheat-sheet/)
+
+# 👹 Problems
+### `You have no more modules to convert!` 
+If you get this the first time you try `make es6`, we've got your Git username wrong. Please raise a PR updating your name in `tools/es5to6.json` and `tools/es5to6-files-per-user.js` with the result of running `git config user.name` – thanks!
