@@ -2,15 +2,15 @@
 
 The JS source for dotcom has been split between `static/src/javascripts` and `static/src/javascripts-legacy` for the past while. The app bundles from both locations, but `legacy` contains the current, older version of our code, while non-`legacy` is a modern environment that matches our ambition for our JS:
 
-- All files are transpiled using `babel-preset-env` ( includes things all the way up to`async/await` etc).
+- all files are transpiled using `babel-preset-env` ( includes things all the way up to`async/await` etc)
 - [Flow](https://flowtype.org) is enabled. Non-feature modules like `/lib/*` have typing enforced on them. Typing feature modules is encouraged although not required.
-- Much  stricter linting:
-  - Based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
-  - Certain modules are disallowed, e.g.
+- much  stricter linting:
+  - based on [Airbnb’s config/guide](https://github.com/airbnb/javascript)
+  - certain modules are disallowed, e.g.
      - `lodash` methods that are available natively
-     - Polyfills that polyfill.io will provide (e.g. `Promise`)
-- Formatting is taken care of by [`prettier`](https://github.com/prettier/prettier).
-- Tests live alongside their module:
+     - polyfills that polyfill.io will provide (e.g. `Promise`)
+- formatting is taken care of by [`prettier`](https://github.com/prettier/prettier)
+- tests live alongside their module:
 
 ```bash
 /$.js
