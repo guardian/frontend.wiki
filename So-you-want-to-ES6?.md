@@ -20,7 +20,7 @@ The JS source for dotcom has been split between `static/src/javascripts` and `st
 We think that `static/src/javascripts` is now set up and ready to receive modern, clean JS. 
 
 # 🛠 Converting files
-Everyone who has said they want to help converting has been allocated a group of modules in `tools/es5to6.json`. 
+Everyone who has said they want to help converting has been allocated a group of modules in [`tools/es5to6.json`](https://github.com/guardian/frontend/blob/master/tools/es5to6.json). If there's a module you particularly want to convert, just swap it in the JSON for one of yours, move it the top of your list and PR the change before converting it (the script won't run if your master is not clean).
 
 At its most basic, converting a module simply means moving one of your allocated files from `static/src/javascripts-legacy` to the same location in `static/src/javascripts` and getting the linting to pass.
 
