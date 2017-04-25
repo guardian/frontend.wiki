@@ -1,6 +1,6 @@
 ## ES6 on dotcom
 
-The JS source for dotcom has been split between `static/src/javascripts` and `static/src/javascripts-legacy` for a the past while. The app bundles from both locations, but `legacy` contains the current, older version of our code, and non-`legacy` a modern environment that matches our ambition for our JS:
+The JS source for dotcom has been split between `static/src/javascripts` and `static/src/javascripts-legacy` for the past while. The app bundles from both locations, but `legacy` contains the current, older version of our code, and non-`legacy` a modern environment that matches our ambition for our JS:
 
 - All files are transpiled using `babel-preset-env` ( includes things all the way up to`async/await` etc).
 - [Flow](https://flowtype.org) is enabled. Non-feature modules like `/lib/*` have typing enforced on them. Typing feature modules is encouraged although not required.
