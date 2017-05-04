@@ -1,1 +1,1 @@
-Moved to https://github.com/guardian/frontend/blob/master/docs/02-architecture/smacss-architecture-principles-for-css.md
+Moved to https://github.com/guardian/frontend/blob/master/docs/02-architecture/05-architecture-principles-for-css.md
