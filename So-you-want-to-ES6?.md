@@ -114,6 +114,24 @@ The value of this is that following a change, Jest will only re-run tests that i
 
 We’ll be working to move our current tests over in the coming weeks, however we encourage you to move any current test (or add a new one) for the module you’re converting, if it’s not too tricky 😅.
 
+### Test-only exports
+Where a module has exports specifically for testing, we've plumped for the following pattern:
+
+```js
+// a.js
+const makeA = () => 'a';
+const a = makeA();
+
+export { a };
+export const _ = { makeA };
+
+// a.spec.js
+import { a, _ } from './a';
+const { makeA } = _;
+```
+
+This should make sure tree-shaking will get us only what need in production.
+
 ## 🤷‍♀️ Wierdness
 
 If you find something funny-looking while checking a module, please don't fix it as part of the conversion PR. Conversion could add bugs by itself, which will be easier to isolate if we stick to conversion alone. 
