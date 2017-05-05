@@ -121,7 +121,6 @@ Where a module has exports specifically for testing, we've plumped for the follo
 // a.js
 const makeA = () => 'a';
 const a = makeA();
-
 export { a };
 export const _ = { makeA };
 
