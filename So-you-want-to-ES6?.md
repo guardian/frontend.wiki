@@ -28,7 +28,9 @@ However, there are a few tools that can do most of the grunt work, and we really
 
 So to (hopefully) make it easier, and to standardise the process, we’ve written a script that combines those tools, and, in the best scenario, means you just have to check the results and PR them.
 
-To run it, just run the following from frontend root:
+### Simple way
+
+The easiest way to convert something is to just run the following from frontend root:
 
 ```bash
 make es6 
@@ -36,7 +38,9 @@ make es6
 
 It will automatically pick your next module for you, apply the changes and commit them one by one in a new branch. If something goes wrong, it will outline any outstanding steps that will need to be done manually.
 
-If there's a specific file you want to convert, you can run:
+### Specific way
+
+If there's an individual file you want to convert, you can run:
 
 ```bash
 make es6 file=path/to/file.js
