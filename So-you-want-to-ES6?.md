@@ -36,6 +36,14 @@ make es6
 
 It will automatically pick your next module for you, apply the changes and commit them one by one in a new branch. If something goes wrong, it will outline any outstanding steps that will need to be done manually.
 
+If there's a specific file you want to convert, you can run:
+
+```bash
+make es6 file=path/to/file.js
+```
+
+The path should be one from `es5to6.json`.
+
 When conversion is complete, everything lints and you’re happy, create a PR as normal. It’s important to bear in mind that it is still your PR – the script is there to help but the output is not guaranteed fault-free...
 
 If you want really good peace of mind, write/update a test, and add Flow 😅.
