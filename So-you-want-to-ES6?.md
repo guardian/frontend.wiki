@@ -143,7 +143,7 @@ const { makeA } = _;
 
 This should make sure tree-shaking will get us only what need in production.
 
-## 🤷‍♀️ Wierdness
+## 🤷‍♀️ Weirdness
 
 If you find something funny-looking while checking a module, please don't fix it as part of the conversion PR. Conversion could add bugs by itself, which will be easier to isolate if we stick to conversion alone. 
 
