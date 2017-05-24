@@ -192,3 +192,26 @@ A full list of `eslint` integrations is available at:
 # 👹 Problems
 ### `You have no more modules to convert!` 
 If you get this the first time you try `make es6`, we've got your Git username wrong. Please raise a PR updating your name in `tools/es5to6.json` and `tools/es5to6-files-per-user.js` with the result of running `git config user.name` – thanks!
+
+### `lebab` fails in `matchFunctionDeclaration`
+
+`make es6` may fail with the following error:
+
+```
+6. Convert contents to ES6
+npm run -s lebab -- static/src/javascripts/bootstraps/enhanced/identity-common.js
+/Users/simon_adcock/workspace/frontend/node_modules/lebab/lib/transform/class/matchFunctionDeclaration.js:10
+      className: node.id.name,
+                        ^
+
+TypeError: Cannot read property 'name' of null
+    at exports.default (/Users/simon_adcock/workspace/frontend/node_modules/lebab/lib/transform/class/matchFunctionDeclaration.js:10:25)
+```
+
+This happens when the module you are attempting to convert exports an anonymous function as the `default`. You can fix this by manually giving the function a name, and then re-running `lebab`, e.g.
+
+```
+$ npm run -s lebab -- static/src/javascripts/bootstraps/enhanced/identity-common.js
+```
+
+Note that you will then have to manually run the rest of the `make es6` steps.
