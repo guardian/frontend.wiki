@@ -101,4 +101,4 @@ _7 Feb – 7 March 2017_
 | Chrome 24	| 0.01% |
 | Chrome 34	| 0.01% |
 | Blackberry Browser 7	| 0.01% |
-| Firefox 40	| 0.01 |
+| Firefox 40	| 0.01% |
