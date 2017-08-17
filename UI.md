@@ -70,7 +70,7 @@ export default () => <p style={styles}>yellow world</p>
 
 To try to keep things familiar, we've also added a way to define styles in Sass. You import your component's Sass file the in same way as other components:
 
-```css
+```scss
 // style.js.scss
 p {
     background-color: yellow;
