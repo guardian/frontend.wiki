@@ -54,7 +54,11 @@ export () =>
 ```
 
 # Styling components
-Components are actually Preact components, which means they follow the [React way for adding styles](https://facebook.github.io/react/docs/dom-elements.html#style). The two following examples are identical:
+Components are actually Preact components, which means they follow the [React way for adding styles](https://facebook.github.io/react/docs/dom-elements.html#style). 
+
+## Using JS
+
+The two following examples are identical:
 
 ```js
 export default () => <p style={{ backgroundColor: 'yellow' }}>yellow world</p>
@@ -67,6 +71,8 @@ const styles = {
 
 export default () => <p style={styles}>yellow world</p>
 ```
+
+## Using Sass
 
 To try to keep things familiar, we've also added a way to define styles in Sass. You import your component's Sass file the in same way as other components:
 
