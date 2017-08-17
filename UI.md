@@ -18,7 +18,7 @@ my-component/styles.js.scss
 As we can see, components are `.jsx` files. They ES modules, and in their simplest form just export a function that returns some JSX:
 
 ```js
-// yellow-world.jsx
+// yellow-world/index.jsx
 export default () => <p>yellow world</p>
 ```
 
@@ -71,14 +71,14 @@ export default () => <p style={styles}>yellow world</p>
 To try to keep things familiar, we've also added a way to define styles in Sass. You import your component's Sass file the in same way as other components:
 
 ```scss
-// style.js.scss
+// yellow-world/styles.js.scss
 p {
     background-color: yellow;
 }
 ```
 
 ```js
-// yellow-world.jsx
+// yellow-world/index.jsx
 import styles from './styles.js.scss'; // note the extention
 
 export default () => <p style={styles.p}>yellow world</p>
