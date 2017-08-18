@@ -19,13 +19,16 @@ As we can see, components are `.jsx` files. They ES modules, and in their simple
 
 ```js
 // yellow-world/index.jsx
+
 export default () => <p>yellow world</p>
 ```
 
 To create a more complex component composed of simpler, single-function components, you import the components you want, and use them like a bespoke HTML element:
 
 ```js
-import YellowWorld from 'yellow-world';
+// page/index.jsx
+
+import YellowWorld from '../yellow-world';
 
 export default () => 
     <h1>Great page</h1>
@@ -35,28 +38,28 @@ export default () =>
 To distinguish components from _actual_ HTML elements, always capitalise imported components and lowercase HTML elements:
 
 ```js
-// wrong
-import header from 'header';
+import header from 'header'; // ✗
 
 export () => 
-    <header>
-        <nav>/* nav items */</nav>
+    <header> // what is this now?
+        <nav></nav>
     </header>;
 ```
 ```js
-// right
-import Header from 'header';
+import Header from 'header'; // ✓
 
 export () =>     
     <Header>
-        <nav>/* nav items */</nav>
+        <nav></nav>
     </Header>;
 ```
 
 # Styling components
-Components are actually Preact components, which means they follow the [React way for adding styles](https://facebook.github.io/react/docs/dom-elements.html#style). 
+Behind the scenes, UI components are actually Preact components, which means they follow [React's technique for adding styles](https://facebook.github.io/react/docs/dom-elements.html#style).
 
 ## Using JS
+
+To add style to a component or element, pass a JS object to a `style` attribute.
 
 The two following examples are identical:
 
@@ -78,6 +81,7 @@ To try to keep things familiar, we've also added a way to define styles in Sass.
 
 ```scss
 // yellow-world/styles.js.scss
+
 p {
     background-color: yellow;
 }
@@ -85,7 +89,121 @@ p {
 
 ```js
 // yellow-world/index.jsx
-import styles from './styles.js.scss'; // note the extention
 
-export default () => <p style={styles.p}>yellow world</p>
+import { p } from './styles.js.scss';
+
+export default () => <p style={p}>yellow world</p>
+```
+
+Note the extention: `.js.scss`. Althoguh you can write style rules in Sass, it's mainly for convenience and familiarity. 
+
+Components still need a JS object, so when you import styles from a `.js.scss` file, they are automatically converted into one with their selectors as keys. 
+
+```scss
+// yellow-world/styles.js.scss
+
+p {
+    background-color: yellow;
+}
+.red-p  {
+    background-color: red;
+}
+```
+
+```js
+// yellow-world/index.jsx
+
+import styles from './styles.js.scss';
+
+// styles === { 
+// 		p: { 
+//			backgroundColor: 'yellow' 
+//		},
+//		'.red-p': { 
+//			backgroundColor: 'red' 
+//		},
+//	}
+
+export default () => 
+	<div>
+		<p style={styles.p}>yellow world</p>
+		<p style={styles['.red-p']}>red world</p>
+	</div>
+```
+This means you cannot use nested or compound selectors. You can however use media queries and pseudo selectors (`:hover` etc).
+
+Selectors do not therefore work like they would with normal HTML and CSS.  A rule like `p { color: red }` is not actually styling `<p>` elements, it only styles the elements you explicitly pass the `p` member of your imported styles too:
+
+```scss
+// styles.js.scss
+
+p {
+	color: red;
+}
+```
+
+```js
+import { p } from './styles.js.scss';
+
+export () => 
+	<div>
+		<p style={p}>this text is red</p>
+		<p>this text is the default colour</p>
+	</div>
+
+```
+
+This means that styles do not 'bleed' and affect things you didn't expect them to. It also means you will need to be fully explicit with how each element is styled.
+
+### sass-mq
+
+All Sass files also have sass-mq available by default:
+
+```scss
+// styles.js.scss
+
+p {
+	color: red; 
+	
+	@include mq(mobile) {
+		color: blue;
+	}
+}
+```
+
+```js
+import styles from './styles.js.scss';
+
+// styles === {
+//		p: {
+//			color: 'red',
+//			'@media (min-width: 20em)': {
+//				color: blue;
+//			}
+//		}
+//	}
+```
+
+## Pasteup
+
+A 3rd incarnation of pasteup contains a set of variables for basic settings: colours, font-sizes etc. 
+
+It can imported directly into components:
+
+```js
+import { colour } from 'pasteup';
+
+// colour === {
+//		brandBlue: '#005689',
+//		etc.
+// }
+
+```
+
+It it also automatically provided to Sass files, where the JS objects are broken down into Sass variables:
+
+```scss
+blue-thing {
+	color: $colour-brandBlue; // #005689
+}
 ```
