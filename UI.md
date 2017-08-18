@@ -68,11 +68,11 @@ export default () => <p style={{ backgroundColor: 'yellow' }}>yellow world</p>
 ```
 
 ```js
-const styles = { 
+const style = { 
     backgroundColor: 'yellow'
 };
 
-export default () => <p style={styles}>yellow world</p>
+export default () => <p {...style}>yellow world</p>
 ```
 
 ## Using Sass
