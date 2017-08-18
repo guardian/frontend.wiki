@@ -116,19 +116,19 @@ p {
 import styles from './styles.js.scss';
 
 // styles === { 
-// 		p: { 
-//			backgroundColor: 'yellow' 
-//		},
-//		'.red-p': { 
-//			backgroundColor: 'red' 
-//		},
-//	}
+//    p: { 
+//        backgroundColor: 'yellow' 
+//    },
+//    '.red-p': { 
+//        backgroundColor: 'red' 
+//    },
+// }
 
 export default () => 
-	<div>
-		<p style={styles.p}>yellow world</p>
-		<p style={styles['.red-p']}>red world</p>
-	</div>
+    <div>
+        <p style={styles.p}>yellow world</p>
+        <p style={styles['.red-p']}>red world</p>
+    </div>
 ```
 This means you cannot use nested or compound selectors. You can however use media queries and pseudo selectors (`:hover` etc).
 
@@ -138,7 +138,7 @@ Selectors do not therefore work like they would with normal HTML and CSS.  A rul
 // styles.js.scss
 
 p {
-	color: red;
+    color: red;
 }
 ```
 
@@ -146,10 +146,10 @@ p {
 import { p } from './styles.js.scss';
 
 export () => 
-	<div>
-		<p style={p}>this text is red</p>
-		<p>this text is the default colour</p>
-	</div>
+    <div>
+        <p style={p}>this text is red</p>
+        <p>this text is the default colour</p>
+    </div>
 
 ```
 
@@ -163,11 +163,11 @@ All Sass files also have sass-mq available by default:
 // styles.js.scss
 
 p {
-	color: red; 
-	
-	@include mq(mobile) {
-		color: blue;
-	}
+    color: red; 
+    
+    @include mq(mobile) {
+        color: blue;
+    }
 }
 ```
 
@@ -175,13 +175,13 @@ p {
 import styles from './styles.js.scss';
 
 // styles === {
-//		p: {
-//			color: 'red',
-//			'@media (min-width: 20em)': {
-//				color: blue;
-//			}
-//		}
-//	}
+//     p: {
+//        color: 'red',
+//        '@media (min-width: 20em)': {
+//            color: blue;
+//        }
+//    }
+// }
 ```
 
 ## Pasteup
@@ -194,8 +194,8 @@ It can imported directly into components:
 import { colour } from 'pasteup';
 
 // colour === {
-//		brandBlue: '#005689',
-//		etc.
+//    brandBlue: '#005689',
+//    etc.
 // }
 
 ```
@@ -204,6 +204,6 @@ It it also automatically provided to Sass files, where the JS objects are broken
 
 ```scss
 blue-thing {
-	color: $colour-brandBlue; // #005689
+    color: $colour-brandBlue; // #005689
 }
 ```
