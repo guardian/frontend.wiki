@@ -15,7 +15,7 @@ my-component/index.jsx
 my-component/styles.js.scss
 ```
 
-As we can see, components are `.jsx` files. They ES modules, and in their simplest form just export a function that returns some JSX:
+As we can see, components are `.jsx` files. They are ES modules, and in their simplest form just export a function that returns some JSX:
 
 ```js
 // yellow-world/index.jsx
@@ -95,7 +95,7 @@ import { p } from './styles.js.scss';
 export default () => <p style={p}>yellow world</p>
 ```
 
-Note the extention: `.js.scss`. Althoguh you can write style rules in Sass, it's mainly for convenience and familiarity. 
+Note the extention: `.js.scss`. Although you can write style rules in Sass, it's mainly for convenience and familiarity. 
 
 Components still need a JS object, so when you import styles from a `.js.scss` file, they are automatically converted into one with their selectors as keys. 
 
