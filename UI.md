@@ -201,7 +201,7 @@ It can accept any CSS you throw at it (_including things you shouldn't, so be ca
 ```jsx
 // you *could* do this, but you really shouldn't...
 export () => 
-    <div css=`
+    <div css={`
         color: green;    	
         & p {
             color: red;
@@ -212,7 +212,7 @@ export () =>
                 }
             }
         }
-    `>
+    `}>
         this text is green
         <p>this text is red</p>
         <p>this text is red</p>
