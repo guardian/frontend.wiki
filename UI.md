@@ -199,6 +199,7 @@ This attribute is actually [the CSS prop from emotion](https://emotion.sh/#css-p
 It can accept any CSS you throw at it (_including things you shouldn't, so be careful!_):
 
 ```jsx
+// you *could* do this, but you really shouldn't...
 export () => 
     <div css=`
         color: green;    	
