@@ -17,7 +17,7 @@ my-component/styles.js.scss
 
 As we can see, components are `.jsx` files. They are ES modules, and in their simplest form just export a function that returns some JSX:
 
-```js
+```jsx
 // yellow-world/index.jsx
 
 export default () => <p>yellow world</p>
@@ -25,7 +25,7 @@ export default () => <p>yellow world</p>
 
 To create a more complex component composed of simpler, single-function components, you import the components you want, and use them like a bespoke HTML element:
 
-```js
+```jsx
 // page/index.jsx
 
 import YellowWorld from '../yellow-world';
@@ -37,7 +37,7 @@ export default () =>
 
 To distinguish components from _actual_ HTML elements, always capitalise imported components and lowercase HTML elements:
 
-```js
+```jsx
 import header from 'header'; // ✗
 
 export () => 
@@ -45,7 +45,7 @@ export () =>
         <nav></nav>
     </header>;
 ```
-```js
+```jsx
 import Header from 'header'; // ✓
 
 export () =>     
@@ -57,17 +57,19 @@ export () =>
 # Styling components
 Behind the scenes, UI components are actually Preact components, which means they follow [React's technique for adding styles](https://facebook.github.io/react/docs/dom-elements.html#style).
 
+Anything you pass to the `style` attribute of a component will be handled by [styletron](https://github.com/rtsao/styletron), a library which creates maximally efficient CSS but which only supports a limited set of CSS. Since this should cover most scenarios, this should be your first port of call.
+
 ## Using JS
 
 To add style to a component or element, pass a JS object to a `style` attribute.
 
 The two following examples are identical:
 
-```js
+```jsx
 export default () => <p style={{ backgroundColor: 'yellow' }}>yellow world</p>
 ```
 
-```js
+```jsx
 const style = { 
     backgroundColor: 'yellow'
 };
@@ -87,7 +89,7 @@ p {
 }
 ```
 
-```js
+```jsx
 // yellow-world/index.jsx
 
 import { p } from './styles.js.scss';
@@ -95,7 +97,7 @@ import { p } from './styles.js.scss';
 export default () => <p style={p}>yellow world</p>
 ```
 
-Note the extention: `.js.scss`. Although you can write style rules in Sass, it's mainly for convenience and familiarity. 
+Note the extention: `.js.scss`. Although you can write style rules in Sass, it's mainly for convenience and familiarity.
 
 Components still need a JS object, so when you import styles from a `.js.scss` file, they are automatically converted into one with their selectors as keys. 
 
@@ -105,12 +107,12 @@ Components still need a JS object, so when you import styles from a `.js.scss` f
 p {
     background-color: yellow;
 }
-.red-p  {
+red-p  {
     background-color: red;
 }
 ```
 
-```js
+```jsx
 // yellow-world/index.jsx
 
 import styles from './styles.js.scss';
@@ -119,7 +121,7 @@ import styles from './styles.js.scss';
 //    p: { 
 //        backgroundColor: 'yellow' 
 //    },
-//    '.red-p': { 
+//    'red-p': { 
 //        backgroundColor: 'red' 
 //    },
 // }
@@ -127,12 +129,14 @@ import styles from './styles.js.scss';
 export default () => 
     <div>
         <p style={styles.p}>yellow world</p>
-        <p style={styles['.red-p']}>red world</p>
+        <p style={styles['red-p']}>red world</p>
     </div>
 ```
-This means you cannot use nested or compound selectors. You can however use media queries and pseudo selectors (`:hover` etc).
+This means you cannot use nested or compound selectors. You can however use pseudo selectors (`:hover` etc).
 
-Selectors do not therefore work like they would with normal HTML and CSS.  A rule like `p { color: red }` is not actually styling `<p>` elements, it only styles the elements you explicitly pass the `p` member of your imported styles too:
+_Note that we lint `*.js.scss` files for anything styletron will not be able to handle._
+
+Selectors do not work like they would with normal HTML and CSS. A rule like `p { color: red }` does not actually style `<p>` elements, it only styles the elements you explicitly pass the `p` member of your imported styles too:
 
 ```scss
 // styles.js.scss
@@ -142,7 +146,7 @@ p {
 }
 ```
 
-```js
+```jsx
 import { p } from './styles.js.scss';
 
 export () => 
@@ -171,7 +175,7 @@ p {
 }
 ```
 
-```js
+```jsx
 import styles from './styles.js.scss';
 
 // styles === {
@@ -184,19 +188,53 @@ import styles from './styles.js.scss';
 // }
 ```
 
+## Expensive CSS
+
+If the CSS you want to apply cannot be handled by the `style` attribute, you can pass raw CSS to the `css` attribute. This is much more expensive to send over the network and to parse on the client, so this should be avoided if at all possible.
+
+This attribute is actually [the CSS prop from emotion](https://emotion.sh/#css-prop) and you can use everything it provides. CSS is scoped to the component, so it's safe. It can accept any CSS you throw at it (_including things you shouldn't, so be careful!_):
+
+```jsx
+export () => 
+    <div css=`
+        color: green;    	
+        & p {
+            color: red;
+            &:last-child {
+                color: blue;
+                &:hover > .sometimes-i-am-pink {
+                    color: hotpink;
+                }
+            }
+        }
+    `>
+        this text is green
+        <p>this text is red</p>
+        <p>this text is red</p>
+        <p>this text is blue 
+            <span className="sometimes-i-am-pink">sometimes, this is pink</span>
+        </p>
+    </div>
+```
+
 ## Pasteup
 
 A 3rd incarnation of pasteup contains a set of variables for basic settings: colours, font-sizes etc. 
 
 It can imported directly into components:
 
-```js
+```jsx
 import { colour } from 'pasteup';
 
 // colour === {
 //    brandBlue: '#005689',
 //    etc.
 // }
+
+export () => 
+    <div style={{ color: colour.brandBlue }}>
+        blue text
+    </div>
 
 ```
 
