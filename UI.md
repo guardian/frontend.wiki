@@ -97,9 +97,9 @@ import { p } from './styles.js.scss';
 export default () => <p style={p}>yellow world</p>
 ```
 
-Note the extention: `.js.scss`. Although you can write style rules in Sass, it's mainly for convenience and familiarity.
+Note the extention: `.js.scss`. 
 
-Components still need a JS object, so when you import styles from a `.js.scss` file, they are automatically converted into one with their selectors as keys. 
+Although you can write style rules in Sass, it's mainly for convenience and familiarity. The `style` attribute still needs a JS object. The CSS that the Sass produces is not actually sent to the browser, but used as the basis from which to create the CSS that _is_ sent. When you import styles from a `.js.scss` file, they are actually converted into a JS object with the selectors as keys. 
 
 ```scss
 // yellow-world/styles.js.scss
@@ -132,11 +132,13 @@ export default () =>
         <p style={styles['red-p']}>red world</p>
     </div>
 ```
-This means you cannot use nested or compound selectors. You can however use pseudo selectors (`:hover` etc).
+This means you cannot use nested styles or combinators in your selectors (`>`, `+` etc). You can however use pseudo selectors (`:hover` etc).
 
 _Note that we lint `*.js.scss` files for anything styletron will not be able to handle._
 
-Selectors do not work like they would with normal HTML and CSS. A rule like `p { color: red }` does not actually style `<p>` elements, it only styles the elements you explicitly pass the `p` member of your imported styles too:
+This also means selectors do not work like they would with normal HTML and CSS. Think of them more as names you can use later, rather than ways of targeting an element.
+
+Consider a rule like `p { color: red }`. It does not actually style `<p>` elements, it styles the elements you explicitly pass the `p` member of your imported styles too:
 
 ```scss
 // styles.js.scss
@@ -157,7 +159,7 @@ export () =>
 
 ```
 
-This means that styles do not 'bleed' and affect things you didn't expect them to. It also means you will need to be fully explicit with how each element is styled.
+The styles are scoped to the component, so shouldn't affect things you didn't expect them to.
 
 ### sass-mq
 
@@ -190,9 +192,11 @@ import styles from './styles.js.scss';
 
 ## Expensive CSS
 
-If the CSS you want to apply cannot be handled by the `style` attribute, you can pass raw CSS to the `css` attribute. This is much more expensive to send over the network and to parse on the client, so this should be avoided if at all possible.
+If the CSS you want to apply cannot be handled by the `style` attribute, you can pass raw CSS to the `css` attribute. This means selectors etc _are_ normal CSS selectors, but its much more expensive to send over the network and to parse on the client, so this should be avoided if at all possible.
 
-This attribute is actually [the CSS prop from emotion](https://emotion.sh/#css-prop) and you can use everything it provides. CSS is scoped to the component, so it's safe. It can accept any CSS you throw at it (_including things you shouldn't, so be careful!_):
+This attribute is actually [the CSS prop from emotion](https://emotion.sh/#css-prop) and you can use everything it provides. CSS is scoped to the component again, so it's safe. 
+
+It can accept any CSS you throw at it (_including things you shouldn't, so be careful!_):
 
 ```jsx
 export () => 
