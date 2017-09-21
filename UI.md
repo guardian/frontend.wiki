@@ -57,11 +57,7 @@ export () =>
 # Styling components
 Behind the scenes, UI components are actually Preact components, which means they follow [React's technique for adding styles](https://facebook.github.io/react/docs/dom-elements.html#style).
 
-Anything you pass to the `style` attribute of a component will be handled by [styletron](https://github.com/rtsao/styletron), a library which creates maximally efficient CSS but which only supports a limited set of CSS. Since this should cover most scenarios, this should be your first port of call.
-
-## Using JS
-
-To add style to a component or element, pass a JS object to a `style` attribute.
+The quickest way add style to a component, therefore, is to pass an object of styles to the `style` prop. 
 
 The two following examples are identical:
 
@@ -77,155 +73,152 @@ const style = {
 export default () => <p {...style}>yellow world</p>
 ```
 
-## Using Sass
+_Note the CSS property is the camel-cased javascript version._
 
-To try to keep things familiar, we've also added a way to define styles in Sass. You import your component's Sass file the in same way as other components:
+## Using CSS
 
-```scss
-// yellow-world/styles.js.scss
+Sometimes you might need to add a lot of styles and your component becomes cluttered, or perhaps rules which are more complicated than a list of declarations. 
 
-p {
+In that case, you can write your rules in a seperate CSS file and import it in your component, then pass the rules to the components instead:
+
+```css
+/* yellow-world/styles.css */
+
+.yellow {
     background-color: yellow;
-}
-```
-
-```jsx
-// yellow-world/index.jsx
-
-import { p } from './styles.js.scss';
-
-export default () => <p style={p}>yellow world</p>
-```
-
-Note the extention: `.js.scss`. 
-
-Although you can write style rules in Sass, it's mainly for convenience and familiarity. The `style` attribute still needs a JS object. The CSS that the Sass produces is not actually sent to the browser, but used as the basis from which to create the CSS that _is_ sent. When you import styles from a `.js.scss` file, they are actually converted into a JS object with the selectors as keys. 
-
-```scss
-// yellow-world/styles.js.scss
-
-p {
-    background-color: yellow;
-}
-red-p  {
-    background-color: red;
-}
-```
-
-```jsx
-// yellow-world/index.jsx
-
-import styles from './styles.js.scss';
-
-// styles === { 
-//    p: { 
-//        backgroundColor: 'yellow' 
-//    },
-//    'red-p': { 
-//        backgroundColor: 'red' 
-//    },
-// }
-
-export default () => 
-    <div>
-        <p style={styles.p}>yellow world</p>
-        <p style={styles['red-p']}>red world</p>
-    </div>
-```
-This means you cannot use nested styles or combinators in your selectors (`>`, `+` etc). You can however use pseudo selectors (`:hover` etc).
-
-_Note that we lint `*.js.scss` files for anything styletron will not be able to handle._
-
-This also means selectors do not work like they would with normal HTML and CSS. Think of them more as names you can use later, rather than ways of targeting an element.
-
-Consider a rule like `p { color: red }`. It does not actually style `<p>` elements, it styles the elements you explicitly pass the `p` member of your imported styles too:
-
-```scss
-// styles.js.scss
-
-p {
-    color: red;
-}
-```
-
-```jsx
-import { p } from './styles.js.scss';
-
-export () => 
-    <div>
-        <p style={p}>this text is red</p>
-        <p>this text is the default colour</p>
-    </div>
-
-```
-
-The styles are scoped to the component, so shouldn't affect things you didn't expect them to.
-
-### sass-mq
-
-All Sass files also have sass-mq available by default:
-
-```scss
-// styles.js.scss
-
-p {
-    color: red; 
     
-    @include mq(mobile) {
-        color: blue;
+    &:hover .blue-on-hover {
+    	color: blue;
     }
 }
 ```
 
 ```jsx
-import styles from './styles.js.scss';
+// yellow-world/index.jsx
 
-// styles === {
-//     p: {
-//        color: 'red',
-//        '@media (min-width: 20em)': {
-//            color: blue;
-//        }
-//    }
-// }
+import { yellow } from './styles.css';
+
+export default () => 
+	<p style={yellow}>
+		yellow world
+		<span className='blue-on-hover'>
+			this will go blue
+		</span>
+	</p>
 ```
 
-## Expensive CSS
+### Performance considerations
 
-If the CSS you want to apply cannot be handled by the `style` attribute, you can pass raw CSS to the `css` attribute. This means selectors etc _are_ normal CSS selectors, but its much more expensive to send over the network and to parse on the client, so this should be avoided if at all possible.
+Any CSS which cannot be captured as a simple list ends up being a lot more expensive to send to browsers and render. Always look at whether you could achieve the same result in the JSX template rather than with CSS. 
 
-This attribute is actually [the CSS prop from emotion](https://emotion.sh/#css-prop) and you can use everything it provides. CSS is scoped to the component again, so it's safe. 
+For example, this:
 
-It can accept any CSS you throw at it (_including things you shouldn't, so be careful!_):
+```css
+/* yellow-world/styles.css */
+
+.yellow {
+    background-color: yellow;
+    
+    & p {
+    	color: black;
+    }
+}
+```
 
 ```jsx
-// you *could* do this, but you really shouldn't...
+// yellow-world/index.jsx
 
-export () => 
-    <div css={`
-        color: green;    	
-        & p {
-            color: red;
-            &:last-child {
-                color: blue;
-                &:hover > .sometimes-i-am-pink {
-                    color: hotpink;
-                }
-            }
-        }
-    `}>
-        this text is green
-        <p>this text is red</p>
-        <p>this text is red</p>
-        <p>this text is blue 
-            <span className="sometimes-i-am-pink">sometimes, this is pink</span>
-        </p>
-    </div>
+import { yellow } from './styles.css';
+
+export default () => 
+	<div style={yellow}>
+		yellow world
+		<p>black text</p>
+	</div>
 ```
+
+would be much better re-written like this:
+
+```css
+/* yellow-world/styles.css */
+
+.yellow {
+    background-color: yellow;
+}
+
+.black {
+	color: black;
+}
+```
+
+```jsx
+// yellow-world/index.jsx
+
+import { yellow, black } from './styles.css';
+
+export default () => 
+	<div style={yellow}>
+		yellow world
+		<p style={black}>black text</p>
+	</div>
+```
+
+## Exentions to standard CSS
+
+Some Sass-like features are available to use in `.css` files.
+
+### Custom property and media queries
+
+Both of these are transpiled to more compatible CSS in compilation:
+
+```css
+@custom-media --unusual-breakpoint (max-width: 30em);
+
+:root {
+	--my-value: 20px;
+}
+
+.big {
+	font-size: var(--my-value);
+	
+	@media (--unusual-breakpoint) {
+		color: hotpink;
+	}
+}
+
+```
+
+### @apply
+
+To avoid too much duplicating of rules in some circumstances, the `@apply` rule can be used: 
+
+```css
+
+:root {
+	--button: {
+		border-radius: 28px;
+	};
+	--news-colour: blue;
+}
+
+.button {
+	@apply --button;
+}
+
+.button--news {
+	@apply --button;
+	background-color: --news-colour;
+}
+
+```
+
+_[This was a proposal for CSS but was rejected](https://jonathantneal.github.io/css-db/#css-apply-rule). Currently no other proposal exists that achieves the same, but if it comes along and we can polyfill it, we should probably use it instead._
 
 ## Pasteup
 
-A 3rd incarnation of pasteup contains a set of variables for basic settings: colours, font-sizes etc. 
+A 3rd incarnation of pasteup lives at `frontend/ui/src/pasteup.js`.
+
+It contains a set of variables for basic settings: breakpoints, colours, font-sizes etc. 
 
 It can imported directly into components:
 
@@ -244,10 +237,18 @@ export () =>
 
 ```
 
-It it also automatically provided to Sass files, where the JS objects are broken down into Sass variables:
+It it also automatically provided to CSS files as a set of kebab-cased CSS custom properties and media:
 
-```scss
+```css
+/*
+colour.brandBlue (in pasteup.js) -> --colour-brand-blue
+*/
+
 blue-thing {
-    color: $colour-brandBlue; // #005689
+	color: var(--colour-brand-blue); /* #005689 */
+    
+	@media (--from-tablet) and (--until-desktop) {
+	    font-size: var(--font-size-small); 
+	}
 }
 ```
