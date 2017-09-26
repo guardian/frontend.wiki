@@ -107,12 +107,6 @@ export default () =>
 	</p>
 ```
 
-### Differences to standard CSS
-
-Although CSS files have the `.css` extension, they are not standard CSS. They follow a CSS-in-JS syntax defined by the [Emotion library](https://emotion.sh/). It is worth familiarising yourself with Emotion's departures from standard CSS.
-
-You may find that your IDE is unable to parse CSS files. One solution is to associate the SCSS file type with `.css` ([IntelliJ](https://www.jetbrains.com/help/idea/2017.1/creating-and-registering-file-types.html) | [Atom](http://flight-manual.atom.io/using-atom/sections/grammar/)).
-
 ### Performance considerations
 
 Any CSS which cannot be captured as a simple list ends up being a lot more expensive to send to browsers and render. Always look at whether you could achieve the same result in the JSX template rather than with CSS. 
@@ -219,6 +213,12 @@ To avoid too much duplicating of rules in some circumstances, the `@apply` rule 
 ```
 
 _[This was a proposal for CSS but was rejected](https://jonathantneal.github.io/css-db/#css-apply-rule). Currently no other proposal exists that achieves the same, but if it comes along and we can polyfill it, we should probably use it instead._
+
+### Emotion syntax
+
+Although CSS files have the `.css` extension, they are not standard CSS. They follow a CSS-in-JS syntax defined by the [Emotion library](https://emotion.sh/). It is worth familiarising yourself with Emotion's departures from standard CSS.
+
+You may find that your IDE is unable to parse CSS files. One solution is to associate the SCSS file type with `.css` ([IntelliJ](https://www.jetbrains.com/help/idea/2017.1/creating-and-registering-file-types.html) | [Atom](http://flight-manual.atom.io/using-atom/sections/grammar/)).
 
 ## Pasteup
 
