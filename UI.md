@@ -12,7 +12,7 @@ What distinguishes this from the way we have worked before is that they should b
 ```
 my-component/
 my-component/index.jsx
-my-component/styles.js.scss
+my-component/styles.css
 ```
 
 As we can see, components are `.jsx` files. They are ES modules, and in their simplest form just export a function that returns some JSX:
@@ -109,7 +109,9 @@ export default () =>
 
 ### Differences to standard CSS
 
-Although CSS files have the *.css extension, they are not standard CSS. They follow a CSS-in-JS syntax defined by the Emotion library. One obvious departure from standard CSS is [Nested Selectors](https://emotion.sh/#nested-selectors).
+Although CSS files have the *.css extension, they are not standard CSS. They follow a CSS-in-JS syntax defined by the [Emotion library](https://emotion.sh/). It is worth familiarising yourself with Emotion's departures from standard CSS.
+
+You may find that your IDE is unable to parse CSS files. One solution is to associate the SCSS file type with *.css ([IntelliJ](https://www.jetbrains.com/help/idea/2017.1/creating-and-registering-file-types.html) | [Atom](http://flight-manual.atom.io/using-atom/sections/grammar/)
 
 ### Performance considerations
 
