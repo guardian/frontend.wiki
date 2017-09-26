@@ -107,6 +107,10 @@ export default () =>
 	</p>
 ```
 
+### Differences to standard CSS
+
+Although CSS files have the *.css extension, they are not standard CSS. They follow a CSS-in-JS syntax defined by the Emotion library. One obvious departure from standard CSS is [Nested Selectors](https://emotion.sh/#nested-selectors).
+
 ### Performance considerations
 
 Any CSS which cannot be captured as a simple list ends up being a lot more expensive to send to browsers and render. Always look at whether you could achieve the same result in the JSX template rather than with CSS. 
