@@ -1,3 +1,7 @@
+This manually updated list has moved to a [live list pulling directly from Google Analytics](https://docs.google.com/spreadsheets/d/e/2PACX-1vSDGHtNTrDueInGnpzOLaGzrDl7GF7-qTafI-Q9fGE13o2o5Yd8hiC0UZUZiBWtFqvjezBVVdWaAHDL/pubhtml?gid=2089306116&single=true).
+
+This page is unlikely to be updated again.
+
 _8 May – 15 May 2018_
 
 | Browser                         |      % |
