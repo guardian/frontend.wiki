@@ -1,1 +1,1 @@
-Moved to https://github.com/guardian/frontend/blob/master/docs/01-start-here/troubleshooting.md
+Moved to https://github.com/guardian/frontend/blob/master/docs/01-start-here/04-troubleshooting.md
