@@ -1,1 +1,1 @@
-Moved to https://github.com/guardian/frontend/blob/master/docs/01-start-here/guardian-visual-glossary.md
+Moved to https://github.com/guardian/frontend/blob/master/docs/01-start-here/02-guardian-visual-glossary.md
